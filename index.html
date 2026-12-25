@@ -1,0 +1,3030 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIPEDA (Sistem Peredaran Darah) - Media Pembelajaran SD</title>
+  <!-- Load Tailwind CSS for responsive layout & styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load cheerful, child-friendly Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- html2pdf.js for direct 1-click PDF download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <style>
+    /* Custom Typography & Theme Tokens */
+    :root {
+      --bg-cream: #fff9f0;
+      --bg-sky: #eef8ff;
+      --ink-navy: #1e293b;
+      --coral: #ff5a6e;
+      --teal: #0ea5e9;
+      --mint: #10b981;
+      --sunny: #f59e0b;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(160deg, #fff9f0 0%, #eef8ff 55%, #f0fdf4 100%);
+      color: var(--ink-navy);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    /* Playful floating & heartbeat animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.16); }
+      34% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      68% { transform: scale(1); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
+    .animate-pulse-heart {
+      animation: pulseHeart 1.35s ease-in-out infinite;
+    }
+
+    /* Tactile chunky elementary button style */
+    .btn-chunky {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+    .btn-chunky:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+    .btn-chunky:active {
+      transform: translateY(2px);
+    }
+
+    /* Custom scrollbar for horizontal step pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Print Styles for Student Report Sheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 2px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      @page {
+        margin: 1.2cm;
+      }
+    }
+
+    /* Floating Mascot Tutor Styles */
+    @keyframes mascotBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-6px) rotate(-2deg); }
+      75% { transform: translateY(-4px) rotate(2deg); }
+    }
+    @keyframes mascotCheer {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.18) rotate(-8deg); }
+      50% { transform: scale(1.22) rotate(8deg); }
+      75% { transform: scale(1.14) rotate(-4deg); }
+    }
+    @keyframes mascotWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    .mascot-bob {
+      animation: mascotBob 3.2s ease-in-out infinite;
+    }
+    .mascot-cheer {
+      animation: mascotCheer 0.75s ease-in-out 2;
+    }
+    .mascot-arm-wave {
+      transform-origin: 36px 64px;
+      animation: mascotWave 1.4s ease-in-out infinite;
+    }
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    .mascot-eyes {
+      transform-origin: center 58px;
+      animation: blinkEyes 4.5s infinite;
+    }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast / Friendly Message Banner (replaces alert/confirm) -->
+  <div id="toastBanner" class="fixed top-4 right-4 z-50 max-w-sm w-full transform translate-x-[120%] transition-transform duration-300 pointer-events-none no-print">
+    <div id="toastInner" class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border-2 border-white/20 flex items-center gap-3">
+      <span id="toastIcon" class="text-2xl">✨</span>
+      <p id="toastText" class="text-sm font-bold leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-amber-100 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('cover')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center shadow-md shadow-rose-200 animate-pulse-heart">
+          <svg viewBox="0 0 36 36" class="w-6 h-6 text-white fill-current" aria-hidden="true">
+            <path d="M18 31.5C18 31.5 4 22.1 4 12.2C4 7.8 7.5 4.5 11.8 4.5C14.5 4.5 16.9 5.9 18 8C19.1 5.9 21.5 4.5 24.2 4.5C28.5 4.5 32 7.8 32 12.2C32 22.1 18 31.5 18 31.5Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-slate-800">SIPEDA</span>
+            <span class="hidden sm:inline-block text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-100 text-rose-600">IPAS SD</span>
+          </div>
+          <p class="text-[11px] sm:text-xs font-semibold text-slate-500 leading-none">Sistem Peredaran Darah</p>
+        </div>
+      </button>
+
+      <!-- Active Student Badge, Backsound & Quick Print -->
+      <div class="flex items-center gap-2">
+        <button id="bgmToggleBtn" onclick="toggleBgm()" title="Nyalakan / Matikan Musik Latar Belajar" class="btn-chunky flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 text-xs font-bold transition">
+          <span id="bgmIcon">🔇</span>
+          <span id="bgmLabel" class="hidden sm:inline">Musik: Mati</span>
+        </button>
+        <button onclick="navigateTo('laporan')" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition">
+          <span>🎒</span>
+          <span id="headerStudentBadge">Belum Isi Identitas</span>
+        </button>
+        <button onclick="navigateTo('simulasi')" class="btn-chunky px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 text-white font-display font-semibold text-xs sm:text-sm shadow-md shadow-sky-200 flex items-center gap-1.5">
+          <span>🫀</span>
+          <span>Simulasi 3D</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stepper Navigation Bar (Petunjuk & Tujuan dipisah menjadi halaman tersendiri) -->
+    <nav aria-label="Navigasi Halaman Pembelajaran" class="border-t border-slate-100 bg-amber-50/50">
+      <div class="max-w-7xl mx-auto px-2 sm:px-6 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="navTabs">
+        <button data-page="cover" onclick="navigateTo('cover')" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>🏠</span><span>1. Cover</span>
+        </button>
+        <button data-page="petunjuk" onclick="navigateTo('petunjuk')" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>🧭</span><span>2. Petunjuk</span>
+        </button>
+        <button data-page="tujuan" onclick="navigateTo('tujuan')" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>🎯</span><span>3. Tujuan</span>
+        </button>
+        <button data-page="materi" onclick="navigateTo('materi')" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>📚</span><span>4. Materi Singkat</span>
+        </button>
+        <button data-page="simulasi" onclick="navigateTo('simulasi')" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>🔬</span><span>5. Simulasi 3D</span>
+        </button>
+        <button data-page="kasus" onclick="navigateTo('kasus')" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>🩺</span><span>6. Studi Kasus</span>
+        </button>
+        <button data-page="quiz" onclick="navigateTo('quiz')" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>🧩</span><span>7. Quiz Seru</span>
+        </button>
+        <button data-page="laporan" onclick="navigateTo('laporan')" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>📝</span><span>8. Identitas & Cetak</span>
+        </button>
+        <button data-page="pengembang" onclick="navigateTo('pengembang')" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>👨‍💻</span><span>9. Pengembang</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-100">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-500 transition-all duration-500" style="width: 11.1%;"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: COVER INTERFACE                                   -->
+    <!-- ========================================================= -->
+    <section id="page-cover" class="page-section space-y-8">
+      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-rose-50 via-amber-50 to-sky-100 border-4 border-white shadow-xl p-6 sm:p-10 lg:p-12">
+        <!-- Decorative SVG Blobs -->
+        <svg class="hidden sm:block absolute -top-10 -right-10 w-64 h-64 text-rose-200/60 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+          <path d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.6,81.3,29.1,72.9,41.8C64.5,54.5,53.4,65.4,40.1,73.1C26.8,80.8,13.4,85.4,-0.8,86.8C-15,88.2,-30,86.4,-43.4,79.9C-56.8,73.4,-68.6,62.2,-76.3,48.6C-84,35,-87.6,17.5,-86.8,0.5C-86,-16.6,-80.8,-33.1,-71.6,-46.7C-62.4,-60.3,-49.2,-71,-34.8,-78.2C-20.4,-85.4,-4.8,-89.1,10.2,-86.8C25.2,-84.5,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)"/>
+        </svg>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <!-- Left Hero Copy -->
+          <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-sm border border-rose-200 text-rose-600 font-extrabold text-xs sm:text-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+              <span>Media Pembelajaran Interaktif Kelas V & VI SD</span>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-slate-800 leading-[1.1] tracking-tight">
+              SIPEDA
+              <span class="block text-2xl sm:text-3xl lg:text-4xl mt-2 bg-gradient-to-r from-rose-600 via-pink-600 to-sky-600 bg-clip-text text-transparent">
+                (Sistem Peredaran Darah)
+              </span>
+            </h1>
+
+            <p class="text-slate-600 text-base sm:text-lg font-semibold max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Yuk, berpetualang menjelajahi cara kerja jantung, pembuluh darah, dan aliran darah di tubuh kita lewat simulasi 3D yang seru, studi kasus uraian, dan kuis tantangan!
+            </p>
+
+            <!-- Quick Student Name Input right on Cover -->
+            <div class="bg-white/90 backdrop-blur rounded-2xl p-4 border-2 border-amber-200 shadow-sm max-w-xl mx-auto lg:mx-0">
+              <label for="coverStudentName" class="block text-xs font-extrabold uppercase tracking-wider text-amber-700 mb-1.5 text-left">
+                ✏️ Sapa Diri Dulu Yuk! (Opsional)
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  id="coverStudentName"
+                  type="text"
+                  placeholder="Ketik namamu, misal: Raka / Siti..."
+                  class="flex-1 px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none font-bold text-slate-800 text-sm"
+                  oninput="syncStudentName(this.value)"
+                />
+                <button
+                  onclick="navigateTo('petunjuk')"
+                  class="btn-chunky px-6 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-display font-bold text-sm sm:text-base shadow-lg shadow-rose-200 flex items-center justify-center gap-2"
+                >
+                  <span>Mulai Belajar</span>
+                  <span>🚀</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Action Pills (Petunjuk & Tujuan terpisah) -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+              <button onclick="navigateTo('petunjuk')" class="btn-chunky px-4 py-2 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-300 text-slate-800 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                <span>🧭</span><span>Petunjuk Penggunaan</span>
+              </button>
+              <button onclick="navigateTo('tujuan')" class="btn-chunky px-4 py-2 rounded-xl bg-white hover:bg-indigo-50 border-2 border-indigo-300 text-slate-800 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                <span>🎯</span><span>Tujuan Pembelajaran</span>
+              </button>
+              <button onclick="navigateTo('materi')" class="btn-chunky px-4 py-2 rounded-xl bg-white hover:bg-sky-50 border-2 border-sky-300 text-slate-800 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                <span>📚</span><span>Materi Singkat</span>
+              </button>
+              <button onclick="navigateTo('simulasi')" class="btn-chunky px-4 py-2 rounded-xl bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-slate-800 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                <span>🫀</span><span>Simulasi 3D Jantung</span>
+              </button>
+              <button onclick="navigateTo('pengembang')" class="btn-chunky px-4 py-2 rounded-xl bg-white hover:bg-purple-50 border-2 border-purple-300 text-slate-800 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                <span>👨‍💻</span><span>Tim Pengembang</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Playful Character & Heart Illustration -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="relative w-full max-w-sm animate-float-slow">
+              <!-- Playful SVG Mascot & Heart Diagram -->
+              <svg viewBox="0 0 360 340" class="w-full h-auto drop-shadow-xl" role="img" aria-label="Ilustrasi maskot jantung ceria SIPEDA">
+                <!-- Background circle -->
+                <circle cx="180" cy="175" r="145" fill="#fff1f2" stroke="#fecdd3" stroke-width="6"/>
+                <circle cx="180" cy="175" r="120" fill="#ffffff" stroke="#ffe4e6" stroke-width="3" stroke-dasharray="8 8"/>
+
+                <!-- Orbiting blood drops -->
+                <g transform="translate(55, 78)">
+                  <path d="M18 2 C18 2 32 18 32 27 C32 34.7 25.7 41 18 41 C10.3 41 4 34.7 4 27 C4 18 18 2 18 2 Z" fill="#ef4444"/>
+                  <circle cx="13" cy="26" r="3" fill="#fecaca"/>
+                </g>
+                <g transform="translate(275, 92)">
+                  <path d="M16 2 C16 2 28 16 28 24 C28 30.6 22.6 36 16 36 C9.4 36 4 30.6 4 24 C4 16 16 2 16 2 Z" fill="#0ea5e9"/>
+                  <circle cx="12" cy="23" r="2.5" fill="#bae6fd"/>
+                </g>
+
+                <!-- Cute 3D-shaded Heart Mascot -->
+                <defs>
+                  <radialGradient id="heartGrad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#ff8fa3"/>
+                    <stop offset="45%" stop-color="#f43f5e"/>
+                    <stop offset="100%" stop-color="#9f1239"/>
+                  </radialGradient>
+                </defs>
+                <!-- Aorta top cap -->
+                <path d="M158 102 C158 76 206 76 206 104 L206 122 L158 122 Z" fill="#e11d48"/>
+                <ellipse cx="182" cy="96" rx="24" ry="8" fill="#fb7185"/>
+                <!-- Main heart body -->
+                <path d="M180 258 C180 258 84 195 84 130 C84 99 108 78 137 78 C155 78 171 87 180 101 C189 87 205 78 223 78 C252 78 276 99 276 130 C276 195 180 258 180 258 Z" fill="url(#heartGrad)"/>
+                <!-- Glossy highlight -->
+                <ellipse cx="130" cy="116" rx="18" ry="10" transform="rotate(-25 130 116)" fill="#ffffff" opacity="0.35"/>
+
+                <!-- Happy Eyes & Smile -->
+                <circle cx="155" cy="154" r="11" fill="#ffffff"/>
+                <circle cx="205" cy="154" r="11" fill="#ffffff"/>
+                <circle cx="157" cy="155" r="6" fill="#1e293b"/>
+                <circle cx="207" cy="155" r="6" fill="#1e293b"/>
+                <circle cx="159" cy="152" r="2.2" fill="#ffffff"/>
+                <circle cx="209" cy="152" r="2.2" fill="#ffffff"/>
+
+                <!-- Rosy cheeks -->
+                <ellipse cx="136" cy="170" rx="10" ry="6" fill="#fda4af" opacity="0.8"/>
+                <ellipse cx="224" cy="170" rx="10" ry="6" fill="#fda4af" opacity="0.8"/>
+
+                <!-- Cheerful smile -->
+                <path d="M162 172 Q180 189 198 172" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+                <!-- Little waving hands -->
+                <path d="M88 164 Q62 152 66 130" stroke="#e11d48" stroke-width="10" stroke-linecap="round" fill="none"/>
+                <circle cx="66" cy="128" r="8" fill="#f43f5e"/>
+                <path d="M272 164 Q298 152 294 130" stroke="#e11d48" stroke-width="10" stroke-linecap="round" fill="none"/>
+                <circle cx="294" cy="128" r="8" fill="#f43f5e"/>
+
+                <!-- Bottom badge -->
+                <rect x="92" y="274" width="176" height="34" rx="17" fill="#1e293b"/>
+                <text x="180" y="296" text-anchor="middle" fill="#fde047" font-family="Fredoka, sans-serif" font-size="14" font-weight="700">
+                  ♥ DETAK SEHAT SETIAP HARI ♥
+                </text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Highlight Feature Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-3xl p-5 border-2 border-rose-100 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-3">🫀</div>
+          <h3 class="font-display font-bold text-lg text-slate-800">Simulasi 3D Realistis</h3>
+          <p class="text-sm text-slate-600 font-semibold mt-1">Lihat pompa jantung berdenyut dan bandingkan aliran darah sehat vs kurang sehat.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border-2 border-sky-100 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-3">📖</div>
+          <h3 class="font-display font-bold text-lg text-slate-800">Materi Ringkas & Jelas</h3>
+          <p class="text-sm text-slate-600 font-semibold mt-1">Pahami 4 ruang jantung, pembuluh darah, darah, serta peredaran kecil & besar.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border-2 border-amber-100 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-3">✍️</div>
+          <h3 class="font-display font-bold text-lg text-slate-800">Studi Kasus Uraian</h3>
+          <p class="text-sm text-slate-600 font-semibold mt-1">Uraikan sendiri hasil analisis kasus anemia dan penyumbatan pembuluh darah.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border-2 border-emerald-100 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-3">🖨️</div>
+          <h3 class="font-display font-bold text-lg text-slate-800">Kuis & Cetak Laporan</h3>
+          <p class="text-sm text-slate-600 font-semibold mt-1">Uji pemahamanmu, isi identitas siswa, dan cetak hasil belajarmu beserta uraiannya!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: PETUNJUK PENGGUNAAN (TERPISAH)                    -->
+    <!-- ========================================================= -->
+    <section id="page-petunjuk" class="page-section hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs uppercase tracking-wider">Langkah Belajar</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-1">Petunjuk Penggunaan Media</h2>
+          <p class="text-sm font-semibold text-slate-600 mt-1">Panduan langkah demi langkah dalam menggunakan media pembelajaran SIPEDA</p>
+        </div>
+        <button onclick="navigateTo('tujuan')" class="btn-chunky px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-display font-bold text-sm shadow-md shadow-sky-200 self-start sm:self-auto">
+          Lanjut ke Tujuan Pembelajaran →
+        </button>
+      </div>
+
+      <!-- Petunjuk Penggunaan Media Step-by-Step -->
+      <div class="bg-white rounded-[2rem] p-6 sm:p-8 border-2 border-amber-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center text-2xl shadow">🧭</div>
+          <div>
+            <h3 class="font-display font-bold text-2xl text-slate-800">Petunjuk Penggunaan Media SIPEDA</h3>
+            <p class="text-xs sm:text-sm font-bold text-slate-500">Ikuti urutan langkah berikut secara mandiri maupun bersama kelompok belajarmu</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+            <div class="w-9 h-9 rounded-full bg-indigo-500 text-white font-display font-bold flex items-center justify-center mb-3">1</div>
+            <h4 class="font-display font-bold text-lg text-slate-800">Pahami Tujuan Pembelajaran</h4>
+            <p class="text-sm text-slate-600 font-semibold mt-1">Baca halaman <strong>Tujuan Pembelajaran</strong> agar kamu mengetahui kemampuan analisis, komunikasi, dan kerja sama yang diharapkan.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-200">
+            <div class="w-9 h-9 rounded-full bg-rose-500 text-white font-display font-bold flex items-center justify-center mb-3">2</div>
+            <h4 class="font-display font-bold text-lg text-slate-800">Pelajari Materi Singkat</h4>
+            <p class="text-sm text-slate-600 font-semibold mt-1">Baca bagian jantung, pembuluh darah, darah, serta alur peredaran darah kecil dan besar, lalu jalankan pemutar animasi penjelasan.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200">
+            <div class="w-9 h-9 rounded-full bg-sky-500 text-white font-display font-bold flex items-center justify-center mb-3">3</div>
+            <h4 class="font-display font-bold text-lg text-slate-800">Eksplorasi Simulasi 3D</h4>
+            <p class="text-sm text-slate-600 font-semibold mt-1">Amati denyut jantung 3D, sorot alur peredaran kecil/besar, dan bandingkan mode <strong>Sehat</strong> dengan <strong>Kurang Sehat</strong>.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200">
+            <div class="w-9 h-9 rounded-full bg-amber-500 text-white font-display font-bold flex items-center justify-center mb-3">4</div>
+            <h4 class="font-display font-bold text-lg text-slate-800">Uraikan Jawaban Studi Kasus</h4>
+            <p class="text-sm text-slate-600 font-semibold mt-1">Bekerja samalah dengan teman kelompokmu untuk menganalisis Kasus 1 dan Kasus 2, lalu <strong>tuliskan uraian jawabanmu sendiri</strong> pada kolom yang tersedia.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-purple-50/70 border border-purple-200">
+            <div class="w-9 h-9 rounded-full bg-purple-500 text-white font-display font-bold flex items-center justify-center mb-3">5</div>
+            <h4 class="font-display font-bold text-lg text-slate-800">Kerjakan Quiz Interaktif</h4>
+            <p class="text-sm text-slate-600 font-semibold mt-1">Jawab seluruh pertanyaan kuis dengan teliti. Setiap jawaban akan langsung memberi tahu apakah sudah tepat beserta penjelasannya.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+            <div class="w-9 h-9 rounded-full bg-emerald-500 text-white font-display font-bold flex items-center justify-center mb-3">6</div>
+            <h4 class="font-display font-bold text-lg text-slate-800">Isi Identitas & Cetak Hasil</h4>
+            <p class="text-sm text-slate-600 font-semibold mt-1">Lengkapi nama, kelas, dan catatan kerja sama pada halaman <strong>Identitas & Cetak</strong>, lalu cetak lembar hasil belajar beserta uraian studi kasusmu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: TUJUAN PEMBELAJARAN (TERPISAH)                    -->
+    <!-- ========================================================= -->
+    <section id="page-tujuan" class="page-section hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-extrabold text-xs uppercase tracking-wider">Capaian Belajar</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-1">Tujuan Pembelajaran</h2>
+          <p class="text-sm font-semibold text-slate-600 mt-1">Kompetensi yang akan dicapai peserta didik melalui eksplorasi SIPEDA</p>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <button onclick="navigateTo('petunjuk')" class="btn-chunky px-4 py-2.5 rounded-xl bg-white border-2 border-slate-200 text-slate-700 font-display font-bold text-sm">
+            ← Petunjuk
+          </button>
+          <button onclick="navigateTo('materi')" class="btn-chunky px-5 py-2.5 rounded-xl bg-sky-500 text-white font-display font-bold text-sm shadow-md shadow-sky-200">
+            Lanjut ke Materi →
+          </button>
+        </div>
+      </div>
+
+      <!-- Tujuan Pembelajaran (Exact wording preserved) -->
+      <div class="bg-gradient-to-br from-sky-50 via-indigo-50 to-white rounded-[2rem] p-6 sm:p-8 border-2 border-sky-200 shadow-md space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-3xl shadow">🎯</div>
+          <div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Tujuan Pembelajaran</h3>
+            <p class="text-xs sm:text-sm font-bold text-sky-700">Target yang akan kita capai bersama melalui eksplorasi SIPEDA</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border-l-8 border-rose-500 shadow-sm flex items-start gap-4">
+            <span class="shrink-0 px-3 py-1.5 rounded-xl bg-rose-100 text-rose-700 font-display font-bold text-sm">C4</span>
+            <div class="space-y-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600">Aspek Kognitif (Analisis)</span>
+              <p class="font-bold text-slate-800 text-base sm:text-lg leading-relaxed">
+                1. Melalui kegiatan eksplorisasi websiste simulasi sistem peredaran darah, peserta didik menganalisis mekanisme peredaran darah dengan tempat (c4).
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border-l-8 border-sky-500 shadow-sm flex items-start gap-4">
+            <span class="shrink-0 px-3 py-1.5 rounded-xl bg-sky-100 text-sky-700 font-display font-bold text-sm">P3</span>
+            <div class="space-y-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Aspek Psikomotorik (Komunikasi)</span>
+              <p class="font-bold text-slate-800 text-base sm:text-lg leading-relaxed">
+                2. melalui kegiatan eksplorisasi website simulasi sistem peredaran darah, peserta didik mampu mengkomunikasikan alur peredaran darah yang terlibat dengan benar (p3).
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border-l-8 border-emerald-500 shadow-sm flex items-start gap-4">
+            <span class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-700 font-display font-bold text-sm">A3</span>
+            <div class="space-y-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Aspek Afektif (Kerja Sama)</span>
+              <p class="font-bold text-slate-800 text-base sm:text-lg leading-relaxed">
+                3. Melalui kegiatan eksplorisasi menggunakan website simulasi sistem peredaran darah peserta didik mampu menunjukkan sikap kerja sama dalam penyelesaian aktivitas pembelajaran dengan baik (a3).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 4: MATERI SINGKAT + VISUAL ANIMASI PENJELAS          -->
+    <!-- ========================================================= -->
+    <section id="page-materi" class="page-section hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-extrabold text-xs uppercase tracking-wider">Konsep Utama IPAS</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-1">Materi Singkat Sistem Peredaran Darah</h2>
+        </div>
+        <button onclick="navigateTo('simulasi')" class="btn-chunky px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-display font-bold text-sm shadow-md shadow-rose-200 self-start sm:self-auto">
+          Lihat Simulasi 3D →
+        </button>
+      </div>
+
+      <!-- Interactive Video-Style Animated Explainer Player -->
+      <div class="bg-slate-900 text-white rounded-[2rem] p-5 sm:p-7 shadow-xl border-4 border-sky-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-rose-500 text-white font-display font-bold text-xs uppercase">🎬 Tayangan Penjelas Interaktif</span>
+            <span id="explainerStepBadge" class="text-xs sm:text-sm font-bold text-sky-300">Adegan 1 / 4</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="prevExplainerScene()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold text-xs">◀ Sebelumnya</button>
+            <button id="explainerPlayBtn" onclick="toggleExplainerAuto()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">▶ Putar Otomatis</button>
+            <button onclick="nextExplainerScene()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold text-xs">Berikutnya ▶</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-slate-800/80 rounded-2xl p-4 sm:p-6 border border-slate-700">
+          <!-- Animated Explainer Canvas -->
+          <div class="lg:col-span-7">
+            <canvas id="explainerCanvas" class="w-full h-60 sm:h-72 rounded-2xl bg-slate-950 border border-slate-700"></canvas>
+          </div>
+
+          <!-- Narration & Scene Selector -->
+          <div class="lg:col-span-5 space-y-4">
+            <h3 id="explainerTitle" class="font-display font-bold text-2xl text-amber-300">1. Jantung Sebagai Pompa Utama</h3>
+            <p id="explainerNarration" class="text-slate-200 text-sm sm:text-base font-semibold leading-relaxed">
+              Jantung berukuran kira-kira sebesar kepalan tanganmu dan terletak agak di sebelah kiri dada. Jantung memiliki 4 ruang: serambi kanan, serambi kiri, bilik kanan, dan bilik kiri.
+            </p>
+            <div class="bg-sky-950/80 border border-sky-700/60 rounded-xl p-3">
+              <p class="text-xs font-extrabold uppercase text-sky-300 mb-1">💡 Kata Kunci Penting</p>
+              <p id="explainerKeyword" class="text-xs sm:text-sm font-bold text-white">Serambi = penerima darah masuk • Bilik = pemompa darah keluar</p>
+            </div>
+
+            <!-- Scene quick buttons -->
+            <div class="grid grid-cols-4 gap-2 pt-1">
+              <button onclick="setExplainerScene(0)" class="explainer-pill py-2 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950">1. Jantung</button>
+              <button onclick="setExplainerScene(1)" class="explainer-pill py-2 rounded-xl text-xs font-extrabold bg-slate-700 text-slate-200">2. Kecil</button>
+              <button onclick="setExplainerScene(2)" class="explainer-pill py-2 rounded-xl text-xs font-extrabold bg-slate-700 text-slate-200">3. Besar</button>
+              <button onclick="setExplainerScene(3)" class="explainer-pill py-2 rounded-xl text-xs font-extrabold bg-slate-700 text-slate-200">4. Darah</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Core Material Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Card 1: Jantung -->
+        <div class="bg-white rounded-3xl p-6 border-2 border-rose-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-extrabold text-xs">Organ Pemompa</span>
+              <span class="text-2xl">🫀</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-slate-800">Jantung & 4 Ruangnya</h3>
+            <p class="text-sm text-slate-600 font-semibold leading-relaxed">
+              Jantung memompa darah ke seluruh tubuh tanpa henti. Katup jantung menjaga agar darah mengalir satu arah dan tidak kembali ke ruang sebelumnya.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm font-bold text-slate-700 bg-rose-50/70 p-4 rounded-2xl">
+              <li>• <span class="text-sky-700">Serambi Kanan:</span> menerima darah kaya CO₂ dari seluruh tubuh.</li>
+              <li>• <span class="text-sky-700">Bilik Kanan:</span> memompa darah kaya CO₂ ke paru-paru.</li>
+              <li>• <span class="text-rose-700">Serambi Kiri:</span> menerima darah kaya O₂ dari paru-paru.</li>
+              <li>• <span class="text-rose-700">Bilik Kiri:</span> memompa darah kaya O₂ ke seluruh tubuh (dinding paling tebal!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 2: Pembuluh Darah & Komponen Darah -->
+        <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 font-extrabold text-xs">Saluran & Cairan</span>
+              <span class="text-2xl">🩸</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-slate-800">Pembuluh & Darah</h3>
+            <p class="text-sm text-slate-600 font-semibold leading-relaxed">
+              Darah mengalir melalui tiga jenis pembuluh darah untuk mengedarkan sari makanan, oksigen, dan zat sisa.
+            </p>
+            <div class="space-y-2 text-xs sm:text-sm font-bold text-slate-700 bg-sky-50/70 p-4 rounded-2xl">
+              <p><span class="text-rose-600">Arteri (Nadi):</span> mengalirkan darah <em>keluar</em> dari jantung, dinding tebal & elastis.</p>
+              <p><span class="text-indigo-600">Vena (Balik):</span> mengalirkan darah <em>menuju</em> jantung, memiliki katup pencegah aliran balik.</p>
+              <p><span class="text-teal-700">Kapiler:</span> pembuluh halus tempat pertukaran oksigen & sari makanan dengan sel tubuh.</p>
+            </div>
+            <p class="text-xs font-bold text-slate-600 leading-relaxed">
+              <strong>Komponen Darah:</strong> Sel darah merah (mengangkut O₂ berkat <em>hemoglobin</em>), sel darah putih (melawan kuman), trombosit/keping darah (membekukan luka), dan plasma darah.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3: Peredaran Darah Kecil & Besar -->
+        <div class="bg-white rounded-3xl p-6 border-2 border-emerald-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-xs">2 Jalur Utama</span>
+              <span class="text-2xl">🔄</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-slate-800">Peredaran Kecil & Besar</h3>
+            <p class="text-sm text-slate-600 font-semibold leading-relaxed">
+              Manusia memiliki peredaran darah ganda karena darah melewati jantung dua kali dalam satu kali putaran lengkap.
+            </p>
+
+            <!-- Peredaran Kecil -->
+            <div class="p-3.5 rounded-2xl bg-cyan-50 border border-cyan-200">
+              <p class="font-display font-bold text-sm text-cyan-900">1. Peredaran Darah Kecil</p>
+              <p class="text-xs font-extrabold text-cyan-800 mt-1">
+                Jantung (Bilik Kanan) → Paru-paru → Jantung (Serambi Kiri)
+              </p>
+              <p class="text-xs text-slate-600 font-semibold mt-1">Melepas CO₂ dan mengambil O₂ di paru-paru.</p>
+            </div>
+
+            <!-- Peredaran Besar -->
+            <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+              <p class="font-display font-bold text-sm text-rose-900">2. Peredaran Darah Besar</p>
+              <p class="text-xs font-extrabold text-rose-800 mt-1">
+                Jantung (Bilik Kiri) → Seluruh Tubuh → Jantung (Serambi Kanan)
+              </p>
+              <p class="text-xs text-slate-600 font-semibold mt-1">Mengedarkan O₂ & sari makanan ke seluruh tubuh.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 5: SIMULASI 3D / REALISTIS SISTEM PEREDARAN DARAH     -->
+    <!-- ========================================================= -->
+    <section id="page-simulasi" class="page-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-extrabold text-xs uppercase tracking-wider">Laboratorium Visual 3D</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-1">Simulasi 3D Sistem Peredaran Darah</h2>
+        </div>
+
+        <!-- Mode Switcher: Sehat vs Kurang Sehat -->
+        <div class="inline-flex rounded-2xl p-1.5 bg-white border-2 border-slate-200 shadow-sm self-start md:self-auto">
+          <button id="modeHealthyBtn" onclick="setCirculationMode('healthy')" class="px-4 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-emerald-500 text-white shadow transition flex items-center gap-1.5">
+            <span>💚</span><span>Peredaran Darah Sehat</span>
+          </button>
+          <button id="modeUnhealthyBtn" onclick="setCirculationMode('unhealthy')" class="px-4 py-2 rounded-xl font-display font-bold text-xs sm:text-sm text-slate-700 hover:bg-rose-50 transition flex items-center gap-1.5">
+            <span>⚠️</span><span>Kurang Sehat (Plak/Anemia)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Simulation Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Shaded 3D Heart + Body Circulation Canvas -->
+        <div class="lg:col-span-8 bg-slate-950 rounded-[2rem] p-4 sm:p-5 border-4 border-white shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-white px-1">
+            <div class="flex items-center gap-2">
+              <span id="simStatusDot" class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+              <span id="simStatusTitle" class="font-display font-bold text-base sm:text-lg text-emerald-300">
+                Mode: Sistem Peredaran Darah Sehat
+              </span>
+            </div>
+            <div id="simBpmBadge" class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-extrabold text-amber-300">
+              Detak: ~75 BPM • Aliran Lancar
+            </div>
+          </div>
+
+          <!-- Responsive 3D Simulation Canvas -->
+          <div class="relative rounded-2xl overflow-hidden border border-slate-800 bg-gradient-to-b from-slate-900 via-[#0d1829] to-slate-950">
+            <canvas id="sim3dCanvas" class="w-full h-[420px] sm:h-[500px] block cursor-pointer" onclick="triggerManualBeat()"></canvas>
+          </div>
+
+          <!-- Pathway Highlight & Playback Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="pathAllBtn" onclick="setPathHighlight('all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-500 text-white">Semua Alur</button>
+              <button id="pathPulmonaryBtn" onclick="setPathHighlight('pulmonary')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-cyan-300 border border-cyan-800">Peredaran Kecil (Paru-paru)</button>
+              <button id="pathSystemicBtn" onclick="setPathHighlight('systemic')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-rose-300 border border-rose-800">Peredaran Besar (Tubuh)</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="triggerManualBeat()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-500 hover:bg-rose-400 text-white">♥ Denyutkan</button>
+              <button id="simPauseBtn" onclick="toggleSimPause()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950">⏸ Jeda</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Comparison & Chamber Inspector -->
+        <div class="lg:col-span-4 space-y-4">
+          <!-- Legend Card -->
+          <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm space-y-3">
+            <h3 class="font-display font-bold text-lg text-slate-800">Keterangan Visual 3D</h3>
+            <div class="space-y-2 text-xs sm:text-sm font-bold">
+              <div class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-full bg-red-500 shadow shadow-red-300 shrink-0"></span>
+                <span class="text-slate-700">Partikel Merah: Darah Kaya Oksigen (O₂)</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-full bg-sky-500 shadow shadow-sky-300 shrink-0"></span>
+                <span class="text-slate-700">Partikel Biru: Darah Kaya Karbon Dioksida (CO₂)</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-full bg-amber-400 shrink-0"></span>
+                <span class="text-slate-700">Klik jantung 3D untuk memicu denyut manual!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Mode Explanation Card -->
+          <div id="modeInfoCard" class="bg-emerald-50 rounded-3xl p-5 border-2 border-emerald-200 shadow-sm space-y-2.5">
+            <h3 id="modeInfoTitle" class="font-display font-bold text-xl text-emerald-900">Kondisi Peredaran Darah Sehat</h3>
+            <p id="modeInfoDesc" class="text-xs sm:text-sm text-emerald-950 font-semibold leading-relaxed">
+              Pembuluh darah bersih dan lentur, jumlah sel darah merah cukup, serta pompa jantung 3D bekerja teratur. Oksigen cepat sampai ke otak dan seluruh sel tubuh sehingga tubuh terasa bugar dan bertenaga.
+            </p>
+            <ul id="modeInfoBullets" class="text-xs font-bold text-emerald-900 space-y-1 pt-1">
+              <li>✓ Ritme denyut teratur & bertenaga</li>
+              <li>✓ Tidak ada penyempitan pembuluh darah</li>
+              <li>✓ Pasokan oksigen ke seluruh tubuh optimal</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Heart Chamber / Flow Check -->
+          <div class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-sm space-y-3">
+            <h3 class="font-display font-bold text-lg text-slate-800">🔍 Cek Pemahaman Alur (C4 & P3)</h3>
+            <p class="text-xs font-semibold text-slate-600">Pilih bagian untuk melihat fungsinya saat simulasi berjalan:</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="inspectPart('jantung')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 font-extrabold text-xs text-left">🫀 Jantung 4 Ruang</button>
+              <button onclick="inspectPart('paru')" class="px-3 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 font-extrabold text-xs text-left">🫁 Paru-Paru</button>
+              <button onclick="inspectPart('tubuh')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-extrabold text-xs text-left">🏃 Seluruh Tubuh</button>
+              <button onclick="inspectPart('gangguan')" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 font-extrabold text-xs text-left">⚠️ Saat Terganggu</button>
+            </div>
+            <div id="partInspectorBox" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 leading-relaxed">
+              <strong>Jantung 4 Ruang:</strong> Serambi kanan & kiri menerima darah; bilik kanan memompa ke paru-paru, sedangkan bilik kiri memompa darah kaya oksigen ke seluruh tubuh.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 6: STUDI KASUS (SOAL URAIAN MANDIRI / KELOMPOK)       -->
+    <!-- ========================================================= -->
+    <section id="page-kasus" class="page-section hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs uppercase tracking-wider">Analisis Masalah Nyata (Uraian)</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-1">Studi Kasus Sistem Peredaran Darah</h2>
+          <p class="text-sm font-semibold text-slate-600 mt-1">Baca cerita berikut, diskusikan bersama kelompokmu (A3), lalu <strong>uraikan jawabanmu sendiri</strong> dengan kalimat yang jelas!</p>
+        </div>
+        <button onclick="navigateTo('quiz')" class="btn-chunky px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-display font-bold text-sm shadow-md shadow-purple-200 self-start sm:self-auto">
+          Lanjut ke Quiz →
+        </button>
+      </div>
+
+      <!-- KASUS 1: ANEMIA PADA REMAJA (SOAL URAIAN) -->
+      <article class="bg-white rounded-[2rem] p-6 sm:p-8 border-2 border-rose-200 shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rose-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 font-display font-bold text-xl flex items-center justify-center">1</span>
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600">Studi Kasus 1 • Soal Uraian</span>
+              <h3 class="font-display font-bold text-2xl text-slate-800">Kasus 1. Anemia pada Remaja</h3>
+            </div>
+          </div>
+          <span id="case1BadgeStatus" class="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-extrabold">✍️ Belum Diuraikan</span>
+        </div>
+
+        <p class="text-slate-700 font-semibold text-sm sm:text-base leading-relaxed bg-rose-50/50 p-4 sm:p-5 rounded-2xl border border-rose-100">
+          Siti merupakan seorang siswi SMP yang sering merasa lemas, pusing, dan cepat lelah ketika mengikuti kegiatan olahraga di sekolah. Setelah melakukan pemeriksaan kesehatan di puskesmas, diketahui bahwa kadar hemoglobin dalam darahnya berada di bawah batas normal. Petugas kesehatan menjelaskan bahwa kondisi tersebut dapat disebabkan oleh anemia, yaitu keadaan ketika tubuh kekurangan hemoglobin atau sel darah merah yang berfungsi mengangkut oksigen ke seluruh tubuh. Siti kemudian disarankan untuk memperbaiki pola makan dengan mengonsumsi makanan bergizi, terutama makanan yang mengandung zat besi, seperti bayam, daging, telur, dan kacang-kacangan.
+        </p>
+
+        <!-- Open-Ended Essay Questions & Student Textarea for Case 1 -->
+        <div class="space-y-4 bg-slate-50/80 p-5 rounded-2xl border border-slate-200">
+          <div class="space-y-1.5">
+            <p class="font-display font-bold text-base sm:text-lg text-slate-800">
+              🤔 Pertanyaan Uraian Kasus 1:
+            </p>
+            <ol class="list-decimal list-inside text-xs sm:text-sm font-bold text-slate-700 space-y-1">
+              <li>Mengapa kekurangan hemoglobin atau sel darah merah membuat Siti mudah merasa lemas, pusing, dan cepat lelah saat berolahraga?</li>
+              <li>Bagaimana upaya yang dapat dilakukan Siti untuk mengatasi kondisi tersebut? Jelaskan dengan bahasamu sendiri!</li>
+            </ol>
+          </div>
+
+          <div>
+            <label for="case1EssayInput" class="block text-xs font-extrabold uppercase tracking-wider text-rose-700 mb-1.5">
+              ✍️ Tuliskan Uraian Jawabanmu di Sini:
+            </label>
+            <textarea
+              id="case1EssayInput"
+              rows="4"
+              oninput="handleCaseEssayInput(1, this.value)"
+              placeholder="Uraikan hasil analisis dan diskusi kelompokmu untuk Kasus 1 di sini..."
+              class="w-full p-4 rounded-2xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none bg-white font-semibold text-sm text-slate-800 leading-relaxed"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span id="case1CharCount" class="text-xs font-bold text-slate-500">0 karakter</span>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleCaseGuideline(1)" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs transition">
+                💡 Lihat Panduan Poin Penting
+              </button>
+              <button onclick="saveCaseEssay(1)" class="btn-chunky px-5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-xs sm:text-sm shadow">
+                💾 Simpan Uraian Kasus 1
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Self-Check Reflection Box (Hidden until requested) -->
+          <div id="case1Guideline" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-950 space-y-1">
+            <p class="font-extrabold text-emerald-800">🌟 Panduan Pengecekan Mandiri (Pastikan poin berikut ada di uraianmu):</p>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Menjelaskan fungsi hemoglobin / sel darah merah untuk mengangkut oksigen ke seluruh tubuh.</li>
+              <li>Menghubungkan kurangnya pasokan oksigen ke otot dan otak dengan rasa lemas, pusing, dan cepat lelah saat berolahraga.</li>
+              <li>Menyebutkan solusi memperbaiki pola makan dengan makanan kaya zat besi (bayam, daging, telur, dan kacang-kacangan).</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- KASUS 2: PENYUMBATAN PEMBULUH DARAH (SOAL URAIAN) -->
+      <article class="bg-white rounded-[2rem] p-6 sm:p-8 border-2 border-amber-200 shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 font-display font-bold text-xl flex items-center justify-center">2</span>
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Studi Kasus 2 • Soal Uraian</span>
+              <h3 class="font-display font-bold text-2xl text-slate-800">Kasus 2. Penyumbatan Pembuluh Darah</h3>
+            </div>
+          </div>
+          <span id="case2BadgeStatus" class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold">✍️ Belum Diuraikan</span>
+        </div>
+
+        <p class="text-slate-700 font-semibold text-sm sm:text-base leading-relaxed bg-amber-50/50 p-4 sm:p-5 rounded-2xl border border-amber-100">
+          Pak Budi memiliki kebiasaan mengonsumsi makanan tinggi lemak, jarang berolahraga, dan sering mengonsumsi makanan cepat saji. Suatu hari, ia mengalami nyeri dada dan sesak napas sehingga harus dibawa ke rumah sakit. Setelah dilakukan pemeriksaan, dokter menemukan adanya penyempitan pada pembuluh darah koroner akibat penumpukan plak lemak. Kondisi tersebut menyebabkan aliran darah yang membawa oksigen menuju otot jantung menjadi terganggu. Dokter menjelaskan bahwa apabila kondisi ini tidak ditangani, dapat meningkatkan risiko serangan jantung. Oleh karena itu, Pak Budi dianjurkan untuk menerapkan pola hidup sehat dengan mengatur pola makan, melakukan aktivitas fisik secara teratur, dan menghindari kebiasaan yang dapat merusak kesehatan pembuluh darah.
+        </p>
+
+        <!-- Open-Ended Essay Questions & Student Textarea for Case 2 -->
+        <div class="space-y-4 bg-slate-50/80 p-5 rounded-2xl border border-slate-200">
+          <div class="space-y-1.5">
+            <p class="font-display font-bold text-base sm:text-lg text-slate-800">
+              🤔 Pertanyaan Uraian Kasus 2:
+            </p>
+            <ol class="list-decimal list-inside text-xs sm:text-sm font-bold text-slate-700 space-y-1">
+              <li>Bagaimana kebiasaan hidup Pak Budi dapat menyebabkan terjadinya nyeri dada dan sesak napas? Jelaskan prosesnya pada pembuluh darah!</li>
+              <li>Apa saja langkah pola hidup sehat yang harus diterapkan untuk menjaga kesehatan jantung dan pembuluh darah? Uraikan pendapatmu!</li>
+            </ol>
+          </div>
+
+          <div>
+            <label for="case2EssayInput" class="block text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1.5">
+              ✍️ Tuliskan Uraian Jawabanmu di Sini:
+            </label>
+            <textarea
+              id="case2EssayInput"
+              rows="4"
+              oninput="handleCaseEssayInput(2, this.value)"
+              placeholder="Uraikan hasil analisis dan diskusi kelompokmu untuk Kasus 2 di sini..."
+              class="w-full p-4 rounded-2xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none bg-white font-semibold text-sm text-slate-800 leading-relaxed"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span id="case2CharCount" class="text-xs font-bold text-slate-500">0 karakter</span>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleCaseGuideline(2)" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs transition">
+                💡 Lihat Panduan Poin Penting
+              </button>
+              <button onclick="saveCaseEssay(2)" class="btn-chunky px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-display font-bold text-xs sm:text-sm shadow">
+                💾 Simpan Uraian Kasus 2
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Self-Check Reflection Box (Hidden until requested) -->
+          <div id="case2Guideline" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-950 space-y-1">
+            <p class="font-extrabold text-emerald-800">🌟 Panduan Pengecekan Mandiri (Pastikan poin berikut ada di uraianmu):</p>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Menjelaskan kebiasaan konsumsi makanan tinggi lemak/cepat saji dan kurang olahraga memicu penumpukan plak lemak.</li>
+              <li>Menjelaskan penyempitan pembuluh darah koroner menghambat aliran darah beroksigen ke otot jantung sehingga timbul nyeri dada, sesak napas, dan risiko serangan jantung.</li>
+              <li>Menyebutkan cara pencegahan: mengatur pola makan sehat, berolahraga/aktivitas fisik teratur, dan menjauhi kebiasaan yang merusak pembuluh darah.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 7: QUIZ INTERAKTIF                                    -->
+    <!-- ========================================================= -->
+    <section id="page-quiz" class="page-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-extrabold text-xs uppercase tracking-wider">Tantangan Pemahaman</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-1">Quiz Sistem Peredaran Darah</h2>
+        </div>
+        <div class="bg-white px-4 py-2.5 rounded-2xl border-2 border-purple-200 shadow-sm flex items-center gap-3">
+          <span class="text-xs font-extrabold uppercase text-slate-500">Skor Sementara</span>
+          <span id="liveQuizScore" class="font-display font-bold text-xl text-purple-600">0 / 15</span>
+        </div>
+      </div>
+
+      <!-- Quiz Questions Container -->
+      <div id="quizContainer" class="space-y-5"></div>
+
+      <!-- Quiz Summary & Next Step Bar -->
+      <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-[2rem] p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-1 text-center md:text-left">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-purple-200">Rekap Quiz Kamu</p>
+          <h3 id="quizFinalSummaryTitle" class="font-display font-bold text-2xl sm:text-3xl">Yuk selesaikan semua soal di atas!</h3>
+          <p id="quizFinalSummaryDesc" class="text-sm font-semibold text-purple-100">
+            Setelah menjawab soal, kamu bisa menyimpan dan mencetak lembar hasil belajar pada halaman Identitas & Cetak.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button onclick="resetQuiz()" class="btn-chunky px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 font-display font-bold text-sm">
+            🔄 Ulangi Quiz
+          </button>
+          <button onclick="navigateTo('laporan')" class="btn-chunky px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-bold text-sm shadow-lg">
+            Isi Identitas & Cetak →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 8: IDENTITAS SISWA & CETAK HASIL BELAJAR              -->
+    <!-- ========================================================= -->
+    <section id="page-laporan" class="page-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase tracking-wider">Portofolio & Lembar Hasil</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-1">Identitas Siswa & Cetak Hasil</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+          <button id="btnDownloadPdf" onclick="downloadReportPDF()" class="btn-chunky px-5 py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-display font-bold text-sm sm:text-base shadow-lg shadow-rose-200 flex items-center gap-2">
+            <span>📄</span>
+            <span>Unduh PDF</span>
+          </button>
+          <a href="https://drive.google.com/drive/folders/1rqSSqhqRpoOsuTgcjZc34Z5497VU1TnU?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-chunky px-5 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-display font-bold text-sm sm:text-base shadow-lg shadow-sky-200 flex items-center gap-2">
+            <span>☁️</span>
+            <span>Kirim ke Google Drive</span>
+          </a>
+          <button onclick="printReport()" class="btn-chunky px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm shadow-md flex items-center gap-1.5">
+            <span>🖨️</span>
+            <span>Print</span>
+          </button>
+          <button onclick="navigateTo('pengembang')" class="btn-chunky px-4 py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-sm shadow-md flex items-center gap-1.5">
+            <span>👨‍💻</span>
+            <span>Pengembang →</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Student Identity Input Form -->
+        <div class="lg:col-span-5 bg-white rounded-[2rem] p-6 border-2 border-sky-200 shadow-sm space-y-4 no-print">
+          <h3 class="font-display font-bold text-xl text-slate-800 flex items-center gap-2">
+            <span>✏️</span><span>Lengkapi Identitas Siswa</span>
+          </h3>
+
+          <div>
+            <label for="inputNama" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Nama Lengkap Siswa *</label>
+            <input id="inputNama" type="text" placeholder="Contoh: Siti Rahmawati" oninput="updateReportPreview()" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none font-bold text-sm text-slate-800" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="inputKelas" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Kelas</label>
+              <input id="inputKelas" type="text" placeholder="Contoh: V A" oninput="updateReportPreview()" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none font-bold text-sm text-slate-800" />
+            </div>
+            <div>
+              <label for="inputAbsen" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">No. Absen</label>
+              <input id="inputAbsen" type="text" placeholder="Contoh: 12" oninput="updateReportPreview()" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none font-bold text-sm text-slate-800" />
+            </div>
+          </div>
+
+          <div>
+            <label for="inputSekolah" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Nama Sekolah / Kelompok</label>
+            <input id="inputSekolah" type="text" placeholder="Contoh: SD Negeri 1 Harapan • Kelompok 2" oninput="updateReportPreview()" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none font-bold text-sm text-slate-800" />
+          </div>
+
+          <div>
+            <label for="inputKerjasama" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Catatan Kerja Sama & Kesimpulan (A3)</label>
+            <textarea id="inputKerjasama" rows="3" placeholder="Tuliskan bagaimana kamu bekerja sama dengan teman saat eksplorasi simulasi & studi kasus..." oninput="updateReportPreview()" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none font-semibold text-sm text-slate-800"></textarea>
+          </div>
+
+          <button onclick="saveIdentityToast()" class="btn-chunky w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-display font-bold text-sm shadow">
+            💾 Simpan Data Identitas
+          </button>
+
+          <!-- Panduan Kirim PDF ke Google Drive Guru -->
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-200 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">☁️</span>
+              <h4 class="font-display font-bold text-sm text-slate-800">Kirim Hasil PDF ke Google Drive</h4>
+            </div>
+            <ol class="list-decimal list-inside text-xs font-bold text-slate-700 space-y-1">
+              <li>Klik tombol <span class="text-rose-600">📄 Unduh PDF</span> (file otomatis dinamai sesuai namamu).</li>
+              <li>Klik tombol <span class="text-sky-600">☁️ Kirim ke Google Drive</span> di bawah untuk membuka folder pengumpulan tugas, lalu unggah (upload) file PDF-mu ke sana!</li>
+            </ol>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              <button onclick="downloadReportPDF()" class="btn-chunky py-2.5 px-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+                <span>1️⃣</span><span>Unduh File PDF</span>
+              </button>
+              <a href="https://drive.google.com/drive/folders/1rqSSqhqRpoOsuTgcjZc34Z5497VU1TnU?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-chunky py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+                <span>2️⃣</span><span>Buka Folder Drive</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Printable Student Report Sheet -->
+        <div id="printableReport" class="lg:col-span-7 bg-white rounded-[2rem] p-6 sm:p-8 border-2 border-slate-200 shadow-md print-card space-y-6">
+          <!-- Report Header -->
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-dashed border-slate-200 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600">Lembar Hasil Pemahaman Siswa</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">SIPEDA (Sistem Peredaran Darah)</h3>
+              <p class="text-xs font-bold text-slate-500">Tanggal Pengisian: <span id="reportDate">-</span></p>
+            </div>
+            <div class="px-4 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+              <p class="text-[11px] font-extrabold uppercase text-amber-700">Nilai Quiz</p>
+              <p id="reportScoreValue" class="font-display font-bold text-2xl text-slate-900">0 / 100</p>
+            </div>
+          </div>
+
+          <!-- Student Identity Summary -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-sm">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-slate-400 block">Nama Siswa</span>
+              <span id="outNama" class="font-extrabold text-slate-800">Belum Diisi</span>
+            </div>
+            <div>
+              <span class="text-xs font-extrabold uppercase text-slate-400 block">Kelas & No. Absen</span>
+              <span id="outKelasAbsen" class="font-extrabold text-slate-800">-</span>
+            </div>
+            <div class="sm:col-span-2">
+              <span class="text-xs font-extrabold uppercase text-slate-400 block">Sekolah / Kelompok</span>
+              <span id="outSekolah" class="font-extrabold text-slate-800">-</span>
+            </div>
+          </div>
+
+          <!-- Learning Activity & Objectives Checklist -->
+          <div class="space-y-2.5">
+            <h4 class="font-display font-bold text-base text-slate-800">Ringkasan Aktivitas & Capaian Pembelajaran</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-bold">
+              <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+                <span class="text-sky-700 block">Simulasi 3D (C4 & P3)</span>
+                <span id="outSimStatus" class="text-slate-800">Telah Dieksplorasi</span>
+              </div>
+              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                <span class="text-rose-700 block">Studi Kasus Uraian</span>
+                <span id="outCaseStatus" class="text-slate-800">0 / 2 Diuraikan</span>
+              </div>
+              <div class="p-3 rounded-xl bg-purple-50 border border-purple-200">
+                <span class="text-purple-700 block">Quiz Terjawab</span>
+                <span id="outQuizAnswered" class="text-slate-800">0 / 15 Soal</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student's Essay Answers for Case 1 & Case 2 included in Printable Report -->
+          <div class="space-y-3">
+            <h4 class="font-display font-bold text-base text-slate-800">Hasil Uraian Analisis Studi Kasus</h4>
+
+            <div class="p-3.5 rounded-2xl bg-rose-50/50 border border-rose-200 space-y-1">
+              <p class="text-xs font-extrabold text-rose-700">Kasus 1. Anemia pada Remaja:</p>
+              <p id="outCase1Essay" class="text-xs sm:text-sm font-semibold text-slate-700 whitespace-pre-line">Belum ada uraian jawaban untuk Kasus 1.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-1">
+              <p class="text-xs font-extrabold text-amber-800">Kasus 2. Penyumbatan Pembuluh Darah:</p>
+              <p id="outCase2Essay" class="text-xs sm:text-sm font-semibold text-slate-700 whitespace-pre-line">Belum ada uraian jawaban untuk Kasus 2.</p>
+            </div>
+          </div>
+
+          <!-- Cooperation Note (A3) -->
+          <div class="space-y-1.5">
+            <h4 class="font-display font-bold text-sm text-slate-800">Catatan Kerja Sama Kelompok & Refleksi (A3)</h4>
+            <div id="outKerjasama" class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 text-xs sm:text-sm font-semibold text-slate-700 min-h-[60px]">
+              Belum ada catatan kerja sama yang dituliskan.
+            </div>
+          </div>
+
+          <!-- Signature Row for Print -->
+          <div class="pt-4 border-t border-slate-200 grid grid-cols-2 gap-6 text-center text-xs font-bold text-slate-600">
+            <div>
+              <p class="mb-12">Mengetahui, Guru Kelas / Pendamping</p>
+              <p class="border-t border-slate-400 inline-block px-8 pt-1">( ______________________ )</p>
+            </div>
+            <div>
+              <p class="mb-12">Peserta Didik</p>
+              <p id="outSignatureName" class="border-t border-slate-400 inline-block px-8 pt-1">( ______________________ )</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- PAGE 9: TIM PENGEMBANG MEDIA PEMBELAJARAN                 -->
+    <!-- ========================================================= -->
+    <section id="page-pengembang" class="page-section hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-extrabold text-xs uppercase tracking-wider">Profil Penyusun</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-1">Tim Pengembang SIPEDA</h2>
+          <p class="text-sm font-semibold text-slate-600 mt-1">Pengembang Media Pembelajaran Interaktif Sistem Peredaran Darah</p>
+        </div>
+        <button onclick="navigateTo('cover')" class="btn-chunky px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-display font-bold text-sm shadow-md shadow-rose-200 self-start sm:self-auto">
+          🏠 Kembali ke Cover
+        </button>
+      </div>
+
+      <!-- Hero Banner Tim Pengembang -->
+      <div class="bg-gradient-to-br from-indigo-50 via-purple-50 to-rose-50 rounded-[2rem] p-6 sm:p-8 border-2 border-purple-200 shadow-md space-y-6">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center text-3xl shadow-md">
+            👨‍💻
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Tim Pengembang Media</h3>
+            <p class="text-xs sm:text-sm font-bold text-purple-700">Prodi S2 Pendidikan Dasar, Universitas Pendidikan Ganesha</p>
+            <p class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5">Kolaborasi Inovasi Pembelajaran Digital IPAS Sekolah Dasar</p>
+          </div>
+        </div>
+
+        <!-- 4 Developer Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Developer 1: I Gede Wendy Ary Nugraha -->
+          <!-- PANDUAN VS CODE: Ganti src="foto wendy.jpg" dengan nama file foto asli yang satu folder dengan file HTML ini -->
+          <div class="bg-white rounded-3xl p-6 border-2 border-rose-200 shadow-sm hover:shadow-md transition flex flex-col items-center text-center space-y-3">
+            <div class="relative w-28 h-28 rounded-full overflow-hidden border-4 border-rose-200 shadow-md shadow-rose-100 bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center">
+              <img
+                src="foto wendy.jpg"
+                alt="Foto I Gede Wendy Ary Nugraha"
+                class="w-full h-full object-cover object-top"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full items-center justify-center text-white font-display font-bold text-2xl">
+                GW
+              </div>
+            </div>
+            <span class="px-3 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-extrabold uppercase tracking-wider">Pengembang 1</span>
+            <h4 class="font-display font-bold text-lg sm:text-xl text-slate-800 leading-snug">
+              I Gede Wendy Ary Nugraha
+            </h4>
+            <p class="text-xs font-semibold text-slate-500">Tim Pengembang SIPEDA</p>
+          </div>
+
+          <!-- Developer 2: I Komang Hendra -->
+          <!-- PANDUAN VS CODE: Ganti src="foto hendra.jpeg" dengan nama file foto asli yang satu folder dengan file HTML ini -->
+          <div class="bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm hover:shadow-md transition flex flex-col items-center text-center space-y-3">
+            <div class="relative w-28 h-28 rounded-full overflow-hidden border-4 border-sky-200 shadow-md shadow-sky-100 bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center">
+              <img
+                src="foto hendra.jpeg"
+                alt="Foto I Komang Hendra"
+                class="w-full h-full object-cover object-top"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full items-center justify-center text-white font-display font-bold text-2xl">
+                KH
+              </div>
+            </div>
+            <span class="px-3 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[11px] font-extrabold uppercase tracking-wider">Pengembang 2</span>
+            <h4 class="font-display font-bold text-lg sm:text-xl text-slate-800 leading-snug">
+              I Komang Hendra
+            </h4>
+            <p class="text-xs font-semibold text-slate-500">Tim Pengembang SIPEDA</p>
+          </div>
+
+          <!-- Developer 3: I Putu Mertayasa -->
+          <!-- PANDUAN VS CODE: Ganti src="foto merta.jpeg" dengan nama file foto asli yang satu folder dengan file HTML ini -->
+          <div class="bg-white rounded-3xl p-6 border-2 border-emerald-200 shadow-sm hover:shadow-md transition flex flex-col items-center text-center space-y-3">
+            <div class="relative w-28 h-28 rounded-full overflow-hidden border-4 border-emerald-200 shadow-md shadow-emerald-100 bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+              <img
+                src="foto merta.jpeg"
+                alt="Foto I Putu Mertayasa"
+                class="w-full h-full object-cover object-top"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full items-center justify-center text-white font-display font-bold text-2xl">
+                PM
+              </div>
+            </div>
+            <span class="px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-extrabold uppercase tracking-wider">Pengembang 3</span>
+            <h4 class="font-display font-bold text-lg sm:text-xl text-slate-800 leading-snug">
+              I Putu Mertayasa
+            </h4>
+            <p class="text-xs font-semibold text-slate-500">Tim Pengembang SIPEDA</p>
+          </div>
+
+          <!-- Developer 4: Wahyu Hadi Martano -->
+          <!-- PANDUAN VS CODE: Ganti src="foto wahyu.jpeg" dengan nama file foto asli yang satu folder dengan file HTML ini -->
+          <div class="bg-white rounded-3xl p-6 border-2 border-amber-200 shadow-sm hover:shadow-md transition flex flex-col items-center text-center space-y-3">
+            <div class="relative w-28 h-28 rounded-full overflow-hidden border-4 border-amber-200 shadow-md shadow-amber-100 bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
+              <img
+                src="foto wahyu.jpeg"
+                alt="Foto Wahyu Hadi Martano"
+                class="w-full h-full object-cover object-top"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full items-center justify-center text-white font-display font-bold text-2xl">
+                WH
+              </div>
+            </div>
+            <span class="px-3 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase tracking-wider">Pengembang 4</span>
+            <h4 class="font-display font-bold text-lg sm:text-xl text-slate-800 leading-snug">
+              Wahyu Hadi Martano
+            </h4>
+            <p class="text-xs font-semibold text-slate-500">Tim Pengembang SIPEDA</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 rounded-2xl p-4 sm:p-5 border border-purple-200 text-center space-y-1">
+          <p class="font-display font-bold text-base sm:text-lg text-slate-800">
+            SIPEDA — Media Pembelajaran Interaktif Sistem Peredaran Darah
+          </p>
+          <p class="text-xs sm:text-sm font-extrabold text-purple-700">
+            Prodi S2 Pendidikan Dasar, Universitas Pendidikan Ganesha
+          </p>
+          <p class="text-xs sm:text-sm font-semibold text-slate-600">
+            Dirancang untuk mendukung eksplorasi visual 3D, analisis studi kasus, dan pembelajaran kolaboratif peserta didik.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ========================================================= -->
+  <!-- FLOATING ANIMATED MASCOT TUTOR & CHEERLEADER ("KOKO")     -->
+  <!-- ========================================================= -->
+  <div id="mascotTutorContainer" class="fixed bottom-4 right-4 z-50 flex flex-col items-end max-w-[330px] sm:max-w-[370px] no-print select-none">
+    <!-- Speech Bubble -->
+    <div id="mascotBubble" class="mb-2 bg-white/95 backdrop-blur-md rounded-3xl p-4 shadow-2xl border-2 border-rose-300 text-slate-800 relative transition-all duration-300">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <div class="flex items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold uppercase tracking-wider">Tutor Koko</span>
+          <span id="mascotMoodBadge" class="text-xs font-extrabold text-amber-600">🌟 Pemandu</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="mascotVoiceBtn" onclick="speakMascotGuide()" title="Dengarkan Suara Tutor" class="w-7 h-7 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center text-xs font-bold transition">
+            🔊
+          </button>
+          <button onclick="nextMascotTip()" title="Tips Berikutnya" class="w-7 h-7 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-800 flex items-center justify-center text-xs font-bold transition">
+            💡
+          </button>
+          <button onclick="toggleMascotBubble()" title="Sembunyikan / Tampilkan Pesan" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold transition">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <p id="mascotMessage" class="text-xs sm:text-[13px] font-bold text-slate-700 leading-relaxed">
+        Halo teman belajar! Aku Koko si Jantung Ceria. Yuk ketik namamu lalu klik "Mulai Belajar" untuk berpetualang!
+      </p>
+
+      <div class="mt-2.5 pt-2 border-t border-rose-100 flex items-center justify-between gap-2">
+        <button onclick="nextMascotTip()" class="text-[11px] font-extrabold text-rose-600 hover:text-rose-700 flex items-center gap-1">
+          <span>💬 Instruksi lain</span>
+        </button>
+        <button id="mascotActionBtn" onclick="triggerMascotQuickAction()" class="px-3 py-1 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white text-[11px] font-display font-bold shadow-sm hover:brightness-105 transition">
+          Mulai Belajar 🚀
+        </button>
+      </div>
+
+      <!-- Speech bubble tail -->
+      <div class="w-4 h-4 bg-white border-r-2 border-b-2 border-rose-300 transform rotate-45 absolute -bottom-2 right-9"></div>
+    </div>
+
+    <!-- Animated Mascot Character Button -->
+    <button onclick="toggleMascotBubble(true)" title="Klik Koko untuk bantuan & semangat!" class="group relative focus:outline-none">
+      <div id="mascotAvatarWrap" class="w-20 h-20 sm:w-24 sm:h-24 mascot-bob drop-shadow-xl transition-transform group-hover:scale-105">
+        <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Maskot Tutor Koko">
+          <defs>
+            <radialGradient id="kokoBodyGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ff9ebb"/>
+              <stop offset="45%" stop-color="#f43f5e"/>
+              <stop offset="100%" stop-color="#9f1239"/>
+            </radialGradient>
+          </defs>
+          <!-- Soft glow ring -->
+          <circle cx="60" cy="64" r="46" fill="#fff1f2" stroke="#fda4af" stroke-width="3"/>
+          <!-- Graduation / Tutor Cap -->
+          <polygon points="60,10 92,22 60,34 28,22" fill="#1e293b"/>
+          <rect x="44" y="27" width="32" height="8" rx="3" fill="#334155"/>
+          <line x1="86" y1="23" x2="90" y2="36" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="90" cy="37" r="3" fill="#facc15"/>
+
+          <!-- Waving Left Arm -->
+          <path class="mascot-arm-wave" d="M36 64 Q18 52 22 38" stroke="#e11d48" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <circle cx="22" cy="37" r="5" fill="#fb7185"/>
+
+          <!-- Right Arm holding pointer wand -->
+          <path d="M84 64 Q100 58 102 48" stroke="#e11d48" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <line x1="101" y1="49" x2="112" y2="32" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="113" cy="30" r="4" fill="#fde047"/>
+
+          <!-- Heart Body -->
+          <path d="M60 102 C60 102 26 79 26 55 C26 43 35 35 46 35 C52 35 57 38 60 43 C63 38 68 35 74 35 C85 35 94 43 94 55 C94 79 60 102 60 102 Z" fill="url(#kokoBodyGrad)" stroke="#ffffff" stroke-width="2.5"/>
+          <!-- Gloss -->
+          <ellipse cx="42" cy="48" rx="7" ry="4" transform="rotate(-25 42 48)" fill="#ffffff" opacity="0.4"/>
+
+          <!-- Eyes -->
+          <g class="mascot-eyes">
+            <circle cx="50" cy="58" r="5.5" fill="#ffffff"/>
+            <circle cx="70" cy="58" r="5.5" fill="#ffffff"/>
+            <circle cx="51" cy="58.5" r="3" fill="#0f172a"/>
+            <circle cx="71" cy="58.5" r="3" fill="#0f172a"/>
+            <circle cx="52" cy="57" r="1.2" fill="#ffffff"/>
+            <circle cx="72" cy="57" r="1.2" fill="#ffffff"/>
+          </g>
+
+          <!-- Cheeks -->
+          <ellipse cx="42" cy="66" rx="4.5" ry="2.8" fill="#fda4af" opacity="0.85"/>
+          <ellipse cx="78" cy="66" rx="4.5" ry="2.8" fill="#fda4af" opacity="0.85"/>
+
+          <!-- Smile -->
+          <path id="kokoMouth" d="M52 67 Q60 76 68 67" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <span id="mascotCollapsedPill" class="hidden absolute -top-2 -left-16 bg-rose-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-md whitespace-nowrap">
+        💬 Tanya Koko
+      </span>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white/80 border-t border-amber-100 py-4 px-4 text-center text-xs font-bold text-slate-500 no-print">
+    SIPEDA (Sistem Peredaran Darah) • Media Pembelajaran Interaktif SD • Tetap Jaga Kesehatan Jantung & Pola Makan Sehat!
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: NAVIGATION, 3D SIMULATIONS, CASES, QUIZ & PRINT -->
+  <!-- ========================================================= -->
+  <script>
+    // Global Application State
+    const appState = {
+      currentPage: 'cover',
+      student: {
+        nama: '',
+        kelas: '',
+        absen: '',
+        sekolah: '',
+        kerjasama: ''
+      },
+      simulation: {
+        mode: 'healthy', // 'healthy' | 'unhealthy'
+        pathHighlight: 'all', // 'all' | 'pulmonary' | 'systemic'
+        paused: false,
+        manualPulse: 0
+      },
+      cases: {
+        1: { text: '', saved: false },
+        2: { text: '', saved: false }
+      },
+      quiz: {
+        answers: {} // questionId -> selectedOptionIndex
+      },
+      explainer: {
+        scene: 0,
+        autoPlay: false,
+        timerId: null
+      }
+    };
+
+    // Updated page order with 'petunjuk' and 'tujuan' separated
+    const pagesOrder = ['cover', 'petunjuk', 'tujuan', 'materi', 'simulasi', 'kasus', 'quiz', 'laporan', 'pengembang'];
+
+    // Friendly Toast Notification (No alert/confirm)
+    function showToast(message, icon = '✨', type = 'info') {
+      const banner = document.getElementById('toastBanner');
+      const inner = document.getElementById('toastInner');
+      const iconEl = document.getElementById('toastIcon');
+      const textEl = document.getElementById('toastText');
+
+      iconEl.textContent = icon;
+      textEl.textContent = message;
+
+      inner.className = 'px-4 py-3 rounded-2xl shadow-xl border-2 border-white/25 flex items-center gap-3 text-white ' + (
+        type === 'success' ? 'bg-emerald-600' :
+        type === 'warning' ? 'bg-amber-600' : 'bg-slate-900'
+      );
+
+      banner.classList.remove('translate-x-[120%]');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        banner.classList.add('translate-x-[120%]');
+      }, 3200);
+    }
+
+    // Page Navigation with Progress Update
+    function navigateTo(pageId) {
+      if (!pagesOrder.includes(pageId)) return;
+      appState.currentPage = pageId;
+
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+      const targetSec = document.getElementById(`page-${pageId}`);
+      if (targetSec) targetSec.classList.remove('hidden');
+
+      // Highlight active nav tab
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.page === pageId;
+        btn.className = 'nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition ' + (
+          isActive
+            ? 'bg-rose-500 text-white shadow-sm'
+            : 'text-slate-600 hover:bg-white hover:text-slate-900'
+        );
+      });
+
+      // Update progress bar
+      const idx = pagesOrder.indexOf(pageId);
+      const pct = ((idx + 1) / pagesOrder.length) * 100;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      // Resize canvases if entering visual pages
+      if (pageId === 'simulasi') {
+        resizeSim3dCanvas();
+      } else if (pageId === 'materi') {
+        resizeExplainerCanvas();
+      } else if (pageId === 'laporan') {
+        updateReportPreview();
+      }
+
+      updateMascotForPage(pageId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Sync Student Name from Cover Input
+    function syncStudentName(val) {
+      appState.student.nama = val.trim();
+      const inputNama = document.getElementById('inputNama');
+      if (inputNama && document.activeElement !== inputNama) {
+        inputNama.value = val;
+      }
+      updateHeaderStudentBadge();
+      updateReportPreview();
+    }
+
+    function updateHeaderStudentBadge() {
+      const badge = document.getElementById('headerStudentBadge');
+      const nama = appState.student.nama;
+      const kelas = appState.student.kelas;
+      if (nama) {
+        badge.textContent = kelas ? `${nama} (${kelas})` : nama;
+      } else {
+        badge.textContent = 'Belum Isi Identitas';
+      }
+    }
+
+    // =========================================================
+    // EXPLAINER ANIMATED CANVAS (MATERI SINGKAT)
+    // =========================================================
+    const explainerScenes = [
+      {
+        title: '1. Jantung Sebagai Pompa Utama',
+        badge: 'Adegan 1 / 4',
+        narration: 'Jantung berukuran kira-kira sebesar kepalan tanganmu dan terletak agak di sebelah kiri dada. Jantung memiliki 4 ruang: serambi kanan, serambi kiri, bilik kanan, dan bilik kiri.',
+        keyword: 'Serambi = penerima darah masuk • Bilik = pemompa darah keluar'
+      },
+      {
+        title: '2. Peredaran Darah Kecil',
+        badge: 'Adegan 2 / 4',
+        narration: 'Darah kaya karbon dioksida (biru) dipompa dari bilik kanan menuju paru-paru. Di paru-paru terjadi pertukaran gas sehingga darah menjadi kaya oksigen (merah) dan kembali ke serambi kiri.',
+        keyword: 'Bilik Kanan → Paru-paru → Serambi Kiri'
+      },
+      {
+        title: '3. Peredaran Darah Besar',
+        badge: 'Adegan 3 / 4',
+        narration: 'Darah kaya oksigen (merah) dari bilik kiri dipompa melalui pembuluh aorta ke seluruh tubuh, lalu darah yang membawa karbon dioksida kembali ke serambi kanan melalui pembuluh vena.',
+        keyword: 'Bilik Kiri → Seluruh Tubuh → Serambi Kanan'
+      },
+      {
+        title: '4. Darah & Pembuluh Darah',
+        badge: 'Adegan 4 / 4',
+        narration: 'Sel darah merah mengandung hemoglobin untuk mengangkut oksigen. Pembuluh arteri membawa darah keluar jantung, vena menuju jantung, dan kapiler menjadi tempat pertukaran zat.',
+        keyword: 'Arteri (Keluar) • Vena (Masuk) • Kapiler (Pertukaran)'
+      }
+    ];
+
+    function setExplainerScene(idx) {
+      appState.explainer.scene = (idx + explainerScenes.length) % explainerScenes.length;
+      const sc = explainerScenes[appState.explainer.scene];
+      document.getElementById('explainerTitle').textContent = sc.title;
+      document.getElementById('explainerStepBadge').textContent = sc.badge;
+      document.getElementById('explainerNarration').textContent = sc.narration;
+      document.getElementById('explainerKeyword').textContent = sc.keyword;
+
+      document.querySelectorAll('.explainer-pill').forEach((btn, i) => {
+        btn.className = 'explainer-pill py-2 rounded-xl text-xs font-extrabold transition ' + (
+          i === appState.explainer.scene
+            ? 'bg-amber-400 text-slate-950 shadow'
+            : 'bg-slate-700 text-slate-200 hover:bg-slate-600'
+        );
+      });
+    }
+
+    function nextExplainerScene() {
+      setExplainerScene(appState.explainer.scene + 1);
+    }
+
+    function prevExplainerScene() {
+      setExplainerScene(appState.explainer.scene - 1);
+    }
+
+    function toggleExplainerAuto() {
+      appState.explainer.autoPlay = !appState.explainer.autoPlay;
+      const btn = document.getElementById('explainerPlayBtn');
+      if (appState.explainer.autoPlay) {
+        btn.textContent = '⏸ Hentikan Otomatis';
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs';
+        appState.explainer.timerId = setInterval(() => {
+          nextExplainerScene();
+        }, 4500);
+      } else {
+        btn.textContent = '▶ Putar Otomatis';
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs';
+        clearInterval(appState.explainer.timerId);
+      }
+    }
+
+    let explainerCanvas, explainerCtx;
+    function resizeExplainerCanvas() {
+      explainerCanvas = document.getElementById('explainerCanvas');
+      if (!explainerCanvas) return;
+      const rect = explainerCanvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      explainerCanvas.width = rect.width * dpr;
+      explainerCanvas.height = rect.height * dpr;
+      explainerCtx = explainerCanvas.getContext('2d');
+      explainerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawExplainerAnimation(timeSec) {
+      if (!explainerCanvas || !explainerCtx) return;
+      const w = explainerCanvas.getBoundingClientRect().width;
+      const h = explainerCanvas.getBoundingClientRect().height;
+      if (w === 0 || h === 0) return;
+
+      const ctx = explainerCtx;
+      ctx.clearRect(0, 0, w, h);
+
+      const scene = appState.explainer.scene;
+      const pulse = 1 + 0.08 * Math.sin(timeSec * 6.5);
+
+      if (scene === 0) {
+        // Scene 0: 4 chambers of the heart diagram
+        const cx = w * 0.5;
+        const cy = h * 0.52;
+        const size = Math.min(w, h) * 0.24 * pulse;
+
+        const boxes = [
+          { x: cx - size, y: cy - size, w: size, h: size, color: '#0284c7', label: 'Serambi Kanan', sub: 'Terima CO₂' },
+          { x: cx, y: cy - size, w: size, h: size, color: '#e11d48', label: 'Serambi Kiri', sub: 'Terima O₂' },
+          { x: cx - size, y: cy, w: size, h: size * 1.15, color: '#0369a1', label: 'Bilik Kanan', sub: 'Ke Paru-paru' },
+          { x: cx, y: cy, w: size, h: size * 1.15, color: '#be123c', label: 'Bilik Kiri', sub: 'Ke Seluruh Tubuh' }
+        ];
+
+        boxes.forEach(b => {
+          ctx.fillStyle = b.color;
+          drawRoundedBox(ctx, b.x + 3, b.y + 3, b.w - 6, b.h - 6, 14);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 12px Nunito, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 - 4);
+          ctx.font = '600 10px Nunito, sans-serif';
+          ctx.fillStyle = '#fef08a';
+          ctx.fillText(b.sub, b.x + b.w / 2, b.y + b.h / 2 + 12);
+        });
+      } else if (scene === 1) {
+        // Scene 1: Pulmonary loop (Heart <-> Lungs)
+        const heartX = w * 0.3, heartY = h * 0.52;
+        const lungX = w * 0.72, lungY = h * 0.52;
+
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath();
+        ctx.arc(heartX, heartY, 34 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 12px Nunito, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('JANTUNG', heartX, heartY + 4);
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.ellipse(lungX - 18, lungY, 22, 38, 0, 0, Math.PI * 2);
+        ctx.ellipse(lungX + 18, lungY, 22, 38, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 12px Nunito, sans-serif';
+        ctx.fillText('PARU-PARU', lungX, lungY + 4);
+
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(heartX + 34, heartY - 18);
+        ctx.quadraticCurveTo((heartX + lungX) / 2, h * 0.15, lungX - 30, lungY - 22);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#fb7185';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(lungX - 30, lungY + 22);
+        ctx.quadraticCurveTo((heartX + lungX) / 2, h * 0.88, heartX + 34, heartY + 18);
+        ctx.stroke();
+
+        const t = (timeSec * 0.65) % 1;
+        const bx = (1 - t) * (1 - t) * (heartX + 34) + 2 * (1 - t) * t * ((heartX + lungX) / 2) + t * t * (lungX - 30);
+        const by = (1 - t) * (1 - t) * (heartY - 18) + 2 * (1 - t) * t * (h * 0.15) + t * t * (lungY - 22);
+        ctx.fillStyle = '#7dd3fc';
+        ctx.beginPath();
+        ctx.arc(bx, by, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        const rx = (1 - t) * (1 - t) * (lungX - 30) + 2 * (1 - t) * t * ((heartX + lungX) / 2) + t * t * (heartX + 34);
+        const ry = (1 - t) * (1 - t) * (lungY + 22) + 2 * (1 - t) * t * (h * 0.88) + t * t * (heartY + 18);
+        ctx.fillStyle = '#ff4d6d';
+        ctx.beginPath();
+        ctx.arc(rx, ry, 7, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (scene === 2) {
+        // Scene 2: Systemic loop (Heart <-> Body)
+        const heartX = w * 0.5, heartY = h * 0.25;
+        const bodyX = w * 0.5, bodyY = h * 0.8;
+
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath();
+        ctx.arc(heartX, heartY, 28 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 11px Nunito, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('JANTUNG', heartX, heartY + 4);
+
+        ctx.fillStyle = '#34d399';
+        drawRoundedBox(ctx, bodyX - 65, bodyY - 22, 130, 40, 16);
+        ctx.fill();
+        ctx.fillStyle = '#064e3b';
+        ctx.font = 'bold 12px Nunito, sans-serif';
+        ctx.fillText('SELURUH TUBUH', bodyX, bodyY + 3);
+
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(heartX + 24, heartY + 12);
+        ctx.quadraticCurveTo(w * 0.82, h * 0.52, bodyX + 65, bodyY);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(bodyX - 65, bodyY);
+        ctx.quadraticCurveTo(w * 0.18, h * 0.52, heartX - 24, heartY + 12);
+        ctx.stroke();
+
+        const t = (timeSec * 0.55) % 1;
+        const dx = (1 - t) * (1 - t) * (heartX + 24) + 2 * (1 - t) * t * (w * 0.82) + t * t * (bodyX + 65);
+        const dy = (1 - t) * (1 - t) * (heartY + 12) + 2 * (1 - t) * t * (h * 0.52) + t * t * bodyY;
+        ctx.fillStyle = '#ff4d6d';
+        ctx.beginPath();
+        ctx.arc(dx, dy, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        const ux = (1 - t) * (1 - t) * (bodyX - 65) + 2 * (1 - t) * t * (w * 0.18) + t * t * (heartX - 24);
+        const uy = (1 - t) * (1 - t) * bodyY + 2 * (1 - t) * t * (h * 0.52) + t * t * (heartY + 12);
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(ux, uy, 7, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Scene 3: Blood cells & vessels
+        const cells = [
+          { x: w * 0.25, y: h * 0.45, color: '#ef4444', r: 22, label: 'Sel Darah Merah (O₂)' },
+          { x: w * 0.52, y: h * 0.62, color: '#f8fafc', r: 19, label: 'Sel Darah Putih' },
+          { x: w * 0.77, y: h * 0.42, color: '#fbbf24', r: 13, label: 'Trombosit' }
+        ];
+        cells.forEach((c, idx) => {
+          const bobY = c.y + Math.sin(timeSec * 3 + idx * 1.5) * 8;
+          ctx.fillStyle = c.color;
+          ctx.beginPath();
+          ctx.arc(c.x, bobY, c.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (c.color === '#f8fafc') {
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = 'bold 11px Nunito, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(c.label, c.x, bobY + c.r + 16);
+        });
+      }
+    }
+
+    // =========================================================
+    // SHADED 3D CIRCULATORY SYSTEM SIMULATION CANVAS (ROBUST & ERROR-FREE)
+    // =========================================================
+    let simCanvas = null;
+    let simCtx = null;
+    const bloodParticles = [];
+
+    function initParticles() {
+      bloodParticles.length = 0;
+      for (let i = 0; i < 16; i++) {
+        bloodParticles.push({
+          loop: 'pulmonary',
+          dir: i % 2 === 0 ? 'toLung' : 'fromLung',
+          t: i / 16
+        });
+      }
+      for (let i = 0; i < 22; i++) {
+        bloodParticles.push({
+          loop: 'systemic',
+          dir: i % 2 === 0 ? 'toBody' : 'fromBody',
+          t: i / 22
+        });
+      }
+    }
+    initParticles();
+
+    function getCanvasCssSize(canvas) {
+      if (!canvas) return { w: 0, h: 0 };
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width || canvas.clientWidth || 720;
+      const h = rect.height || canvas.clientHeight || 460;
+      return { w, h };
+    }
+
+    function resizeSim3dCanvas() {
+      simCanvas = document.getElementById('sim3dCanvas');
+      if (!simCanvas) return;
+      const { w, h } = getCanvasCssSize(simCanvas);
+      if (w <= 0 || h <= 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      if (simCanvas.width !== targetW || simCanvas.height !== targetH) {
+        simCanvas.width = targetW;
+        simCanvas.height = targetH;
+      }
+      simCtx = simCanvas.getContext('2d');
+      if (simCtx) {
+        simCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+
+    function drawRoundedBox(ctx, x, y, width, height, radius) {
+      const r = Math.min(radius, width / 2, height / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + width - r, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+      ctx.lineTo(x + width, y + height - r);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+      ctx.lineTo(x + r, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function setCirculationMode(mode) {
+      appState.simulation.mode = (mode === 'unhealthy') ? 'unhealthy' : 'healthy';
+      // Ensure simulation immediately runs smoothly when switching modes
+      appState.simulation.paused = false;
+      appState.simulation.manualPulse = 0.85;
+
+      const pauseBtn = document.getElementById('simPauseBtn');
+      if (pauseBtn) pauseBtn.textContent = '⏸ Jeda';
+
+      const healthyBtn = document.getElementById('modeHealthyBtn');
+      const unhealthyBtn = document.getElementById('modeUnhealthyBtn');
+      const statusDot = document.getElementById('simStatusDot');
+      const statusTitle = document.getElementById('simStatusTitle');
+      const bpmBadge = document.getElementById('simBpmBadge');
+      const infoCard = document.getElementById('modeInfoCard');
+      const infoTitle = document.getElementById('modeInfoTitle');
+      const infoDesc = document.getElementById('modeInfoDesc');
+      const infoBullets = document.getElementById('modeInfoBullets');
+
+      if (appState.simulation.mode === 'healthy') {
+        if (healthyBtn) healthyBtn.className = 'px-4 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-emerald-500 text-white shadow transition flex items-center gap-1.5';
+        if (unhealthyBtn) unhealthyBtn.className = 'px-4 py-2 rounded-xl font-display font-bold text-xs sm:text-sm text-slate-700 hover:bg-rose-50 transition flex items-center gap-1.5';
+        if (statusDot) statusDot.className = 'w-3 h-3 rounded-full bg-emerald-400 animate-ping';
+        if (statusTitle) {
+          statusTitle.className = 'font-display font-bold text-base sm:text-lg text-emerald-300';
+          statusTitle.textContent = 'Mode: Sistem Peredaran Darah Sehat';
+        }
+        if (bpmBadge) {
+          bpmBadge.textContent = 'Detak: ~75 BPM • Aliran Lancar';
+          bpmBadge.className = 'px-3 py-1 rounded-full bg-slate-800 border border-emerald-700 text-xs font-extrabold text-emerald-300';
+        }
+        if (infoCard) infoCard.className = 'bg-emerald-50 rounded-3xl p-5 border-2 border-emerald-200 shadow-sm space-y-2.5';
+        if (infoTitle) {
+          infoTitle.className = 'font-display font-bold text-xl text-emerald-900';
+          infoTitle.textContent = 'Kondisi Peredaran Darah Sehat';
+        }
+        if (infoDesc) {
+          infoDesc.className = 'text-xs sm:text-sm text-emerald-950 font-semibold leading-relaxed';
+          infoDesc.textContent = 'Pembuluh darah bersih dan lentur, jumlah sel darah merah cukup, serta pompa jantung 3D bekerja teratur. Oksigen cepat sampai ke otak dan seluruh sel tubuh sehingga tubuh terasa bugar dan bertenaga.';
+        }
+        if (infoBullets) {
+          infoBullets.className = 'text-xs font-bold text-emerald-900 space-y-1 pt-1';
+          infoBullets.innerHTML = `
+            <li>✓ Ritme denyut teratur & bertenaga</li>
+            <li>✓ Tidak ada penyempitan pembuluh darah</li>
+            <li>✓ Pasokan oksigen ke seluruh tubuh optimal</li>
+          `;
+        }
+        showToast('Mode Sistem Peredaran Darah Sehat aktif! Aliran kembali normal & lancar.', '💚', 'success');
+        mascotSay('Bagus! Perhatikan pembuluh darah bersih dan aliran partikel merah kaya oksigen mengalir lancar ke seluruh tubuh!', '💚 Aliran Sehat');
+      } else {
+        if (unhealthyBtn) unhealthyBtn.className = 'px-4 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-rose-600 text-white shadow transition flex items-center gap-1.5';
+        if (healthyBtn) healthyBtn.className = 'px-4 py-2 rounded-xl font-display font-bold text-xs sm:text-sm text-slate-700 hover:bg-emerald-50 transition flex items-center gap-1.5';
+        if (statusDot) statusDot.className = 'w-3 h-3 rounded-full bg-rose-500 animate-ping';
+        if (statusTitle) {
+          statusTitle.className = 'font-display font-bold text-base sm:text-lg text-rose-300';
+          statusTitle.textContent = 'Mode: Peredaran Darah Kurang Sehat';
+        }
+        if (bpmBadge) {
+          bpmBadge.textContent = 'Hambatan Plak & Oksigen Rendah';
+          bpmBadge.className = 'px-3 py-1 rounded-full bg-rose-950 border border-rose-600 text-xs font-extrabold text-rose-300';
+        }
+        if (infoCard) infoCard.className = 'bg-rose-50 rounded-3xl p-5 border-2 border-rose-300 shadow-sm space-y-2.5';
+        if (infoTitle) {
+          infoTitle.className = 'font-display font-bold text-xl text-rose-900';
+          infoTitle.textContent = 'Kondisi Peredaran Darah Kurang Sehat';
+        }
+        if (infoDesc) {
+          infoDesc.className = 'text-xs sm:text-sm text-rose-950 font-semibold leading-relaxed';
+          infoDesc.textContent = 'Terlihat plak lemak kuning yang menyempitkan pembuluh darah dan aliran darah menjadi melambat/berkurang oksigennya. Kondisi ini bisa memicu pusing, cepat lelah (seperti anemia), nyeri dada, hingga gangguan jantung.';
+        }
+        if (infoBullets) {
+          infoBullets.className = 'text-xs font-bold text-rose-900 space-y-1 pt-1';
+          infoBullets.innerHTML = `
+            <li>⚠ Penumpukan plak mempersempit jalur darah</li>
+            <li>⚠ Pengangkutan oksigen lebih lambat & tidak optimal</li>
+            <li>⚠ Cegah dengan makan bergizi, sayur/zat besi & olahraga</li>
+          `;
+        }
+        showToast('Perhatikan plak kuning & aliran darah yang melambat pada simulasi!', '⚠️', 'warning');
+        mascotSay('Amati plak lemak kuning di pembuluh darah! Jalur menyempit sehingga aliran oksigen melambat dan jantung bekerja lebih berat.', '⚠️ Mode Gangguan');
+      }
+
+      // Force immediate redraw
+      resizeSim3dCanvas();
+    }
+
+    function setPathHighlight(path) {
+      appState.simulation.pathHighlight = path;
+      const map = {
+        all: 'pathAllBtn',
+        pulmonary: 'pathPulmonaryBtn',
+        systemic: 'pathSystemicBtn'
+      };
+      Object.entries(map).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (key === path) {
+          el.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950 shadow';
+        } else {
+          el.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700';
+        }
+      });
+    }
+
+    function toggleSimPause() {
+      appState.simulation.paused = !appState.simulation.paused;
+      const btn = document.getElementById('simPauseBtn');
+      if (btn) btn.textContent = appState.simulation.paused ? '▶ Lanjutkan' : '⏸ Jeda';
+    }
+
+    function triggerManualBeat() {
+      appState.simulation.manualPulse = 1.0;
+    }
+
+    function inspectPart(part) {
+      const box = document.getElementById('partInspectorBox');
+      if (!box) return;
+      const info = {
+        jantung: '<strong>Jantung 4 Ruang:</strong> Serambi kanan & kiri menerima darah; bilik kanan memompa ke paru-paru, sedangkan bilik kiri memompa darah kaya oksigen ke seluruh tubuh.',
+        paru: '<strong>Paru-Paru (Peredaran Kecil):</strong> Darah dari bilik kanan melepaskan karbon dioksida (CO₂) dan mengambil oksigen (O₂) sebelum kembali ke serambi kiri.',
+        tubuh: '<strong>Seluruh Tubuh (Peredaran Besar):</strong> Darah kaya oksigen dari bilik kiri dialirkan ke organ dan jaringan tubuh, lalu kembali ke serambi kanan.',
+        gangguan: '<strong>Saat Terganggu:</strong> Penyempitan akibat plak lemak atau kekurangan hemoglobin/sel darah merah membuat aliran oksigen ke sel tubuh dan otot jantung kurang lancar.'
+      };
+      box.innerHTML = info[part] || info.jantung;
+    }
+
+    function quadBezier(p0, p1, p2, t) {
+      const u = 1 - t;
+      return {
+        x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
+        y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y
+      };
+    }
+
+    let simTimeAccum = 0;
+    let lastFrameTs = null;
+
+    function drawSimulation3D(timestamp) {
+      try {
+        if (lastFrameTs === null) lastFrameTs = timestamp;
+        const dt = Math.min(Math.max((timestamp - lastFrameTs) / 1000, 0), 0.05);
+        lastFrameTs = timestamp;
+
+        const timeSec = timestamp / 1000;
+        if (appState.currentPage === 'materi') {
+          drawExplainerAnimation(timeSec);
+        }
+
+        if (appState.currentPage === 'simulasi') {
+          if (!simCanvas || !simCtx || simCanvas.width === 0 || simCanvas.height === 0) {
+            resizeSim3dCanvas();
+          }
+
+          if (simCanvas && simCtx) {
+            const { w, h } = getCanvasCssSize(simCanvas);
+            if (w > 10 && h > 10) {
+              const isHealthy = appState.simulation.mode === 'healthy';
+
+              if (!appState.simulation.paused) {
+                simTimeAccum += dt * (isHealthy ? 1.15 : 0.45);
+              }
+              if (appState.simulation.manualPulse > 0) {
+                appState.simulation.manualPulse = Math.max(0, appState.simulation.manualPulse - dt * 2.2);
+              }
+
+              const ctx = simCtx;
+              ctx.save();
+              ctx.clearRect(0, 0, w, h);
+
+              const highlight = appState.simulation.pathHighlight;
+
+              // Healthy: strong steady beat; Unhealthy: irregular/strained beat
+              const beatFreq = isHealthy ? 7.8 : 4.8;
+              const rawBeat = Math.pow(Math.max(0, Math.sin(simTimeAccum * beatFreq)), 6);
+              const beatScale = 1 + rawBeat * (isHealthy ? 0.11 : 0.055) + appState.simulation.manualPulse * 0.14;
+
+              const heartCenter = { x: w * 0.5, y: h * 0.44 };
+              const lungLeft = { x: w * 0.2, y: h * 0.22 };
+              const lungRight = { x: w * 0.8, y: h * 0.22 };
+              const bodyBox = { x: w * 0.5, y: h * 0.83 };
+
+              const pathToLungL = {
+                p0: { x: heartCenter.x - 16, y: heartCenter.y - 28 },
+                p1: { x: w * 0.28, y: h * 0.14 },
+                p2: { x: lungLeft.x + 28, y: lungLeft.y }
+              };
+              const pathFromLungL = {
+                p0: { x: lungLeft.x + 24, y: lungLeft.y + 24 },
+                p1: { x: w * 0.34, y: h * 0.34 },
+                p2: { x: heartCenter.x - 24, y: heartCenter.y - 8 }
+              };
+              const pathToLungR = {
+                p0: { x: heartCenter.x + 16, y: heartCenter.y - 28 },
+                p1: { x: w * 0.72, y: h * 0.14 },
+                p2: { x: lungRight.x - 28, y: lungRight.y }
+              };
+              const pathFromLungR = {
+                p0: { x: lungRight.x - 24, y: lungRight.y + 24 },
+                p1: { x: w * 0.66, y: h * 0.34 },
+                p2: { x: heartCenter.x + 24, y: heartCenter.y - 8 }
+              };
+
+              const pathToBody = {
+                p0: { x: heartCenter.x + 22, y: heartCenter.y + 34 },
+                p1: { x: w * 0.78, y: h * 0.65 },
+                p2: { x: bodyBox.x + 52, y: bodyBox.y - 16 }
+              };
+              const pathFromBody = {
+                p0: { x: bodyBox.x - 52, y: bodyBox.y - 16 },
+                p1: { x: w * 0.22, y: h * 0.65 },
+                p2: { x: heartCenter.x - 22, y: heartCenter.y + 34 }
+              };
+
+              const pulAlpha = (highlight === 'all' || highlight === 'pulmonary') ? 0.92 : 0.22;
+              const sysAlpha = (highlight === 'all' || highlight === 'systemic') ? 0.92 : 0.22;
+
+              function strokeVessel(curve, color, width, alpha) {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = '#020617';
+                ctx.lineWidth = width + 5;
+                ctx.beginPath();
+                ctx.moveTo(curve.p0.x, curve.p0.y);
+                ctx.quadraticCurveTo(curve.p1.x, curve.p1.y, curve.p2.x, curve.p2.y);
+                ctx.stroke();
+
+                ctx.strokeStyle = color;
+                ctx.lineWidth = width;
+                ctx.beginPath();
+                ctx.moveTo(curve.p0.x, curve.p0.y);
+                ctx.quadraticCurveTo(curve.p1.x, curve.p1.y, curve.p2.x, curve.p2.y);
+                ctx.stroke();
+                ctx.restore();
+              }
+
+              const vesselWidth = isHealthy ? 9 : 6.5;
+
+              strokeVessel(pathToLungL, '#0ea5e9', vesselWidth, pulAlpha);
+              strokeVessel(pathFromLungL, '#f43f5e', vesselWidth, pulAlpha);
+              strokeVessel(pathToLungR, '#0ea5e9', vesselWidth, pulAlpha);
+              strokeVessel(pathFromLungR, '#f43f5e', vesselWidth, pulAlpha);
+              strokeVessel(pathToBody, isHealthy ? '#ef4444' : '#dc2626', vesselWidth + 2, sysAlpha);
+              strokeVessel(pathFromBody, '#38bdf8', vesselWidth + 2, sysAlpha);
+
+              // Yellow cholesterol plaque deposits in unhealthy mode
+              if (!isHealthy) {
+                const plaqueSpot1 = quadBezier(pathToBody, 0.38);
+                const plaqueSpot2 = quadBezier(pathToBody, 0.56);
+                [plaqueSpot1, plaqueSpot2].forEach(pt => {
+                  ctx.save();
+                  ctx.globalAlpha = sysAlpha;
+                  ctx.fillStyle = '#facc15';
+                  ctx.strokeStyle = '#ca8a04';
+                  ctx.lineWidth = 1.5;
+                  ctx.beginPath();
+                  ctx.arc(pt.x, pt.y - 5, 6.5, 0, Math.PI * 2);
+                  ctx.fill();
+                  ctx.stroke();
+                  ctx.beginPath();
+                  ctx.arc(pt.x + 2, pt.y + 5, 5.5, 0, Math.PI * 2);
+                  ctx.fill();
+                  ctx.stroke();
+                  ctx.restore();
+                });
+
+                // Label pointing to plaque narrowing
+                ctx.save();
+                ctx.globalAlpha = sysAlpha;
+                ctx.fillStyle = '#fef08a';
+                ctx.font = 'bold 11px Nunito, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('⚠ Plak Lemak Menyempitkan Pembuluh', plaqueSpot1.x + 14, plaqueSpot1.y - 6);
+                ctx.restore();
+              }
+
+              // Draw Lungs
+              function drawLung(cx, cy, side) {
+                ctx.save();
+                ctx.globalAlpha = pulAlpha;
+                const grad = ctx.createRadialGradient(cx - 8, cy - 10, 4, cx, cy, 46);
+                grad.addColorStop(0, '#7dd3fc');
+                grad.addColorStop(0.65, '#0284c7');
+                grad.addColorStop(1, '#0c4a6e');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.ellipse(cx, cy, 34, 48, side * 0.14, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#bae6fd';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 11px Nunito, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('PARU-PARU', cx, cy + 4);
+                ctx.restore();
+              }
+              drawLung(lungLeft.x, lungLeft.y, -1);
+              drawLung(lungRight.x, lungRight.y, 1);
+
+              // Draw Whole Body Organ Box (using safe cross-browser drawRoundedBox)
+              ctx.save();
+              ctx.globalAlpha = sysAlpha;
+              const bodyGrad = ctx.createLinearGradient(bodyBox.x - 100, bodyBox.y - 28, bodyBox.x + 100, bodyBox.y + 28);
+              if (isHealthy) {
+                bodyGrad.addColorStop(0, '#059669');
+                bodyGrad.addColorStop(1, '#0f766e');
+              } else {
+                bodyGrad.addColorStop(0, '#b45309');
+                bodyGrad.addColorStop(1, '#991b1b');
+              }
+              ctx.fillStyle = bodyGrad;
+              drawRoundedBox(ctx, bodyBox.x - 100, bodyBox.y - 26, 200, 52, 18);
+              ctx.fill();
+              ctx.strokeStyle = isHealthy ? '#6ee7b7' : '#fcd34d';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+
+              ctx.fillStyle = '#ffffff';
+              ctx.font = 'bold 12px Nunito, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText('SELURUH TUBUH & ORGAN', bodyBox.x, bodyBox.y - 2);
+              ctx.font = '700 10px Nunito, sans-serif';
+              ctx.fillStyle = isHealthy ? '#a7f3d0' : '#fef08a';
+              ctx.fillText(isHealthy ? 'Oksigen Tercukupi Optimal' : 'Oksigen Berkurang / Melambat', bodyBox.x, bodyBox.y + 14);
+              ctx.restore();
+
+              // Draw 3D-Shaded Heart in the Center
+              ctx.save();
+              ctx.translate(heartCenter.x, heartCenter.y);
+              ctx.scale(beatScale, beatScale);
+
+              const glow = ctx.createRadialGradient(0, 0, 12, 0, 0, 78);
+              glow.addColorStop(0, isHealthy ? 'rgba(244, 63, 94, 0.45)' : 'rgba(245, 158, 11, 0.35)');
+              glow.addColorStop(1, 'rgba(244, 63, 94, 0)');
+              ctx.fillStyle = glow;
+              ctx.beginPath();
+              ctx.arc(0, 0, 78, 0, Math.PI * 2);
+              ctx.fill();
+
+              const hGrad = ctx.createRadialGradient(-16, -20, 6, 0, 6, 62);
+              hGrad.addColorStop(0, '#fda4af');
+              hGrad.addColorStop(0.45, '#e11d48');
+              hGrad.addColorStop(1, '#4c0519');
+              ctx.fillStyle = hGrad;
+              ctx.beginPath();
+              ctx.moveTo(0, 46);
+              ctx.bezierCurveTo(-56, 12, -56, -34, -24, -34);
+              ctx.bezierCurveTo(-8, -34, 0, -22, 0, -14);
+              ctx.bezierCurveTo(0, -22, 8, -34, 24, -34);
+              ctx.bezierCurveTo(56, -34, 56, 12, 0, 46);
+              ctx.closePath();
+              ctx.fill();
+              ctx.strokeStyle = '#fecdd3';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+
+              // Chamber divider lines
+              ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.moveTo(0, -14);
+              ctx.lineTo(0, 42);
+              ctx.moveTo(-36, 2);
+              ctx.lineTo(36, 2);
+              ctx.stroke();
+
+              // Glossy 3D highlight
+              ctx.fillStyle = 'rgba(255,255,255,0.35)';
+              ctx.beginPath();
+              ctx.ellipse(-20, -18, 9, 5, -0.5, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.fillStyle = '#ffffff';
+              ctx.font = 'bold 11px Fredoka, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText('JANTUNG 3D', 0, 6);
+              ctx.restore();
+
+              // Draw Moving Blood Particles
+              bloodParticles.forEach(p => {
+                if (!appState.simulation.paused) {
+                  const speed = isHealthy ? 0.34 : 0.13;
+                  p.t = (p.t + dt * speed) % 1;
+                }
+
+                let pos = { x: 0, y: 0 };
+                let color = '#ef4444';
+                let alpha = 1;
+
+                if (p.loop === 'pulmonary') {
+                  alpha = pulAlpha;
+                  if (p.dir === 'toLung') {
+                    const curve = p.t < 0.5 ? pathToLungL : pathToLungR;
+                    pos = quadBezier(curve.p0, curve.p1, curve.p2, (p.t * 2) % 1);
+                    color = '#38bdf8';
+                  } else {
+                    const curve = p.t < 0.5 ? pathFromLungL : pathFromLungR;
+                    pos = quadBezier(curve.p0, curve.p1, curve.p2, (p.t * 2) % 1);
+                    color = '#ff4d6d';
+                  }
+                } else {
+                  alpha = sysAlpha;
+                  if (p.dir === 'toBody') {
+                    pos = quadBezier(pathToBody.p0, pathToBody.p1, pathToBody.p2, p.t);
+                    color = isHealthy ? '#ff4d6d' : '#fb7185';
+                  } else {
+                    pos = quadBezier(pathFromBody.p0, pathFromBody.p1, pathFromBody.p2, p.t);
+                    color = '#38bdf8';
+                  }
+                }
+
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                const radius = isHealthy ? 5.2 : 3.8;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = 'rgba(255,255,255,0.65)';
+                ctx.beginPath();
+                ctx.arc(pos.x - 1.5, pos.y - 1.5, radius * 0.35, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              });
+
+              ctx.restore();
+            }
+          }
+        }
+      } catch (err) {
+        console.error('Simulation render error:', err);
+      }
+
+      requestAnimationFrame(drawSimulation3D);
+    }
+
+    // =========================================================
+    // STUDI KASUS URAIAN (KASUS 1 & KASUS 2)
+    // =========================================================
+    function handleCaseEssayInput(caseNum, value) {
+      appState.cases[caseNum].text = value;
+      const charCountEl = document.getElementById(`case${caseNum}CharCount`);
+      if (charCountEl) {
+        charCountEl.textContent = `${value.trim().length} karakter`;
+      }
+      updateCaseBadgeStatus(caseNum);
+      updateReportPreview();
+    }
+
+    function updateCaseBadgeStatus(caseNum) {
+      const badge = document.getElementById(`case${caseNum}BadgeStatus`);
+      if (!badge) return;
+      const text = appState.cases[caseNum].text.trim();
+      if (text.length > 0) {
+        badge.textContent = appState.cases[caseNum].saved ? '✅ Uraian Tersimpan' : '✍️ Sedang Ditulis';
+        badge.className = appState.cases[caseNum].saved
+          ? 'px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-extrabold'
+          : 'px-3 py-1 rounded-full bg-sky-100 border border-sky-300 text-sky-800 text-xs font-extrabold';
+      } else {
+        badge.textContent = '✍️ Belum Diuraikan';
+        badge.className = caseNum === 1
+          ? 'px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-extrabold'
+          : 'px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold';
+      }
+    }
+
+    function saveCaseEssay(caseNum) {
+      const text = (document.getElementById(`case${caseNum}EssayInput`)?.value || '').trim();
+      appState.cases[caseNum].text = text;
+      if (!text) {
+        showToast(`Silakan tulis uraian jawabanmu untuk Kasus ${caseNum} terlebih dahulu!`, '✏️', 'warning');
+        return;
+      }
+      appState.cases[caseNum].saved = true;
+      updateCaseBadgeStatus(caseNum);
+      updateReportPreview();
+      showToast(`Uraian Studi Kasus ${caseNum} berhasil disimpan ke lembar hasil!`, '💾', 'success');
+      mascotSay(`Hebat! Uraian Kasus ${caseNum} sudah tersimpan rapi dan otomatis masuk ke laporan PDF-mu!`, '🌟 Keren!');
+    }
+
+    function toggleCaseGuideline(caseNum) {
+      const el = document.getElementById(`case${caseNum}Guideline`);
+      if (!el) return;
+      el.classList.toggle('hidden');
+    }
+
+    // =========================================================
+    // QUIZ INTERAKTIF (6 QUESTIONS COVERING C4, P3, A3 & CASES)
+    // =========================================================
+    const quizQuestions = [
+      {
+        id: 'q1',
+        tag: 'Mekanisme (C4)',
+        question: 'Ruang jantung manakah yang memompa darah kaya oksigen (O₂) ke seluruh tubuh?',
+        options: ['Serambi Kanan', 'Bilik Kanan', 'Serambi Kiri', 'Bilik Kiri'],
+        correctIndex: 3,
+        explanation: 'Bilik kiri memiliki dinding otot paling tebal karena memompa darah kaya oksigen ke seluruh tubuh melalui pembuluh aorta.'
+      },
+      {
+        id: 'q2',
+        tag: 'Alur Peredaran (P3)',
+        question: 'Urutan yang benar pada alur peredaran darah kecil adalah...',
+        options: [
+          'Bilik kiri → seluruh tubuh → serambi kanan',
+          'Bilik kanan → paru-paru → serambi kiri',
+          'Serambi kiri → bilik kiri → paru-paru',
+          'Paru-paru → bilik kanan → seluruh tubuh'
+        ],
+        correctIndex: 1,
+        explanation: 'Peredaran darah kecil mengalir dari bilik kanan ke paru-paru (pertukaran CO₂ dan O₂), lalu kembali ke serambi kiri.'
+      },
+      {
+        id: 'q3',
+        tag: 'Mekanisme & Pembuluh (C4)',
+        question: 'Apa perbedaan utama fungsi pembuluh arteri dan pembuluh vena?',
+        options: [
+          'Arteri membawa darah keluar jantung, sedangkan vena membawa darah menuju jantung',
+          'Arteri hanya berisi karbon dioksida, sedangkan vena hanya berisi oksigen',
+          'Arteri tidak memiliki dinding, sedangkan vena berada di paru-paru saja',
+          'Keduanya mengalirkan darah hanya ke otak'
+        ],
+        correctIndex: 0,
+        explanation: 'Pembuluh arteri (nadi) mengalirkan darah keluar dari jantung, sedangkan vena (balik) mengalirkan darah menuju jantung.'
+      },
+      {
+        id: 'q4',
+        tag: 'Studi Kasus 1 (C4)',
+        question: 'Berdasarkan Kasus 1 (Siti yang mengalami anemia), makanan apa yang dianjurkan karena kaya zat besi?',
+        options: [
+          'Keripik asin dan minuman bersoda setiap hari',
+          'Bayam, daging, telur, dan kacang-kacangan',
+          'Hanya gula pasir dan permen',
+          'Makanan cepat saji tinggi lemak jenuh'
+        ],
+        correctIndex: 1,
+        explanation: 'Bayam, daging, telur, dan kacang-kacangan mengandung zat besi yang penting untuk membentuk hemoglobin pengangkut oksigen.'
+      },
+      {
+        id: 'q5',
+        tag: 'Studi Kasus 2 (C4)',
+        question: 'Pada Kasus 2, apa yang menyebabkan Pak Budi mengalami nyeri dada dan sesak napas?',
+        options: [
+          'Penyempitan pembuluh darah koroner akibat plak lemak yang mengganggu aliran darah ke otot jantung',
+          'Terlalu banyak minum air putih setelah berolahraga',
+          'Sel darah putih terlalu sedikit saat tidur',
+          'Udara di sekitar terlalu hangat'
+        ],
+        correctIndex: 0,
+        explanation: 'Penumpukan plak lemak mempersempit pembuluh darah koroner sehingga aliran darah kaya oksigen ke otot jantung terganggu.'
+      },
+      {
+        id: 'q6',
+        tag: 'Sikap Kerja Sama (A3)',
+        question: 'Saat mengerjakan eksplorasi simulasi dan studi kasus bersama kelompok, sikap yang paling baik adalah...',
+        options: [
+          'Mengerjakan sendiri dan menyembunyikan hasil simulasi dari teman',
+          'Saling mendengarkan pendapat, berbagi tugas dengan ramah, dan menyimpulkan bersama',
+          'Memaksakan pendapat sendiri tanpa mau berdiskusi',
+          'Mengabaikan teman yang kesulitan memahami alur'
+        ],
+        correctIndex: 1,
+        explanation: 'Bekerja sama dengan saling menghargai, berbagi peran, dan berdiskusi membantu seluruh anggota kelompok memahami materi dengan baik.'
+      },
+      {
+        id: 'q7',
+        tag: 'Komponen Darah (C4)',
+        question: 'Bagian darah yang berfungsi melawan kuman penyakit yang masuk ke dalam tubuh adalah...',
+        options: [
+          'Sel darah merah',
+          'Sel darah putih',
+          'Trombosit (keping darah)',
+          'Hemoglobin'
+        ],
+        correctIndex: 1,
+        explanation: 'Sel darah putih berperan penting dalam sistem kekebalan tubuh untuk melawan kuman atau bakteri penyebab penyakit.'
+      },
+      {
+        id: 'q8',
+        tag: 'Komponen Darah (C4)',
+        question: 'Jika lutut kita terluka saat bermain, komponen darah manakah yang bertugas membantu membekukan darah?',
+        options: [
+          'Sel darah merah',
+          'Sel darah putih',
+          'Trombosit (keping darah)',
+          'Plasma darah'
+        ],
+        correctIndex: 2,
+        explanation: 'Trombosit atau keping darah berfungsi menutup luka dan membantu proses pembekuan darah agar darah tidak terus mengalir.'
+      },
+      {
+        id: 'q9',
+        tag: 'Mekanisme (C4)',
+        question: 'Mengapa dinding otot bilik kiri jantung lebih tebal dibandingkan ruang jantung lainnya?',
+        options: [
+          'Karena bilik kiri hanya menerima darah dari paru-paru',
+          'Karena bilik kiri harus memompa darah kaya oksigen ke seluruh tubuh',
+          'Karena bilik kiri bertugas menyimpan cadangan air tubuh',
+          'Karena bilik kiri tidak memiliki katup jantung'
+        ],
+        correctIndex: 1,
+        explanation: 'Bilik kiri membutuhkan tenaga pompa yang lebih kuat untuk mengalirkan darah ke seluruh tubuh melalui aorta.'
+      },
+      {
+        id: 'q10',
+        tag: 'Alur Peredaran (P3)',
+        question: 'Urutan yang benar pada alur peredaran darah besar adalah...',
+        options: [
+          'Bilik kanan → paru-paru → serambi kiri',
+          'Serambi kanan → bilik kanan → seluruh tubuh',
+          'Bilik kiri → seluruh tubuh → serambi kanan',
+          'Paru-paru → seluruh tubuh → bilik kiri'
+        ],
+        correctIndex: 2,
+        explanation: 'Peredaran darah besar mengalirkan darah kaya oksigen dari bilik kiri ke seluruh tubuh, lalu kembali ke serambi kanan membawa karbon dioksida.'
+      },
+      {
+        id: 'q11',
+        tag: 'Mekanisme & Katup (C4)',
+        question: 'Apa fungsi katup yang terdapat di dalam jantung dan pembuluh vena?',
+        options: [
+          'Menjaga agar darah mengalir satu arah dan tidak kembali ke belakang',
+          'Mengubah karbon dioksida menjadi oksigen secara langsung',
+          'Membuat warna darah menjadi merah terang',
+          'Menyaring lemak jahat dari makanan cepat saji'
+        ],
+        correctIndex: 0,
+        explanation: 'Katup jantung dan pembuluh vena berfungsi mencegah aliran balik sehingga darah tetap mengalir satu arah.'
+      },
+      {
+        id: 'q12',
+        tag: 'Pembuluh Darah (C4)',
+        question: 'Tempat terjadinya pertukaran oksigen (O₂) dan sari makanan dengan sel-sel tubuh adalah pembuluh...',
+        options: [
+          'Arteri (nadi)',
+          'Vena (balik)',
+          'Kapiler',
+          'Aorta'
+        ],
+        correctIndex: 2,
+        explanation: 'Kapiler adalah pembuluh darah sangat halus yang menjadi tempat pertukaran oksigen, sari makanan, dan zat sisa dengan sel tubuh.'
+      },
+      {
+        id: 'q13',
+        tag: 'Simulasi 3D (P3)',
+        question: 'Pada Simulasi 3D, darah yang digambarkan dengan partikel berwarna biru menunjukkan darah yang...',
+        options: [
+          'Kaya oksigen (O₂)',
+          'Kaya karbon dioksida (CO₂)',
+          'Mengandung banyak lemak',
+          'Baru saja keluar dari bilik kiri'
+        ],
+        correctIndex: 1,
+        explanation: 'Partikel biru pada simulasi menunjukkan darah kaya karbon dioksida (CO₂) yang mengalir menuju paru-paru untuk ditukar dengan oksigen.'
+      },
+      {
+        id: 'q14',
+        tag: 'Kesehatan Jantung (C4)',
+        question: 'Manakah kebiasaan berikut yang paling baik untuk menjaga kelenturan pembuluh darah dan kesehatan jantung?',
+        options: [
+          'Sering makan makanan cepat saji tinggi lemak',
+          'Jarang bergerak dan lebih banyak tidur seharian',
+          'Olahraga teratur serta makan sayur, buah, dan makanan bergizi',
+          'Hanya makan camilan manis setiap hari'
+        ],
+        correctIndex: 2,
+        explanation: 'Pola makan seimbang dan aktivitas fisik teratur membantu mencegah penumpukan plak lemak serta menjaga jantung tetap kuat.'
+      },
+      {
+        id: 'q15',
+        tag: 'Sikap Kerja Sama (A3)',
+        question: 'Ketika ada anggota kelompok yang belum memahami alur peredaran darah kecil di simulasi, tindakan yang tepat adalah...',
+        options: [
+          'Menjelaskan ulang dengan sabar menggunakan simulasi agar semua paham',
+          'Membiarkannya saja agar cepat selesai',
+          'Menyuruhnya diam dan tidak ikut berdiskusi',
+          'Menertawakannya karena belum mengerti'
+        ],
+        correctIndex: 0,
+        explanation: 'Saling membantu teman yang kesulitan adalah wujud kerja sama yang baik dalam belajar kelompok.'
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      quizQuestions.forEach((q, qIdx) => {
+        const chosen = appState.quiz.answers[q.id];
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-5 sm:p-6 border-2 border-slate-200 shadow-sm space-y-4';
+
+        let optionsHtml = '';
+        q.options.forEach((optText, oIdx) => {
+          const isSelected = chosen === oIdx;
+          const isRight = oIdx === q.correctIndex;
+          let btnStyle = 'border-slate-200 hover:border-purple-400 text-slate-700 bg-white';
+
+          if (chosen !== undefined) {
+            if (isSelected && isRight) {
+              btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950';
+            } else if (isSelected && !isRight) {
+              btnStyle = 'border-rose-500 bg-rose-50 text-rose-950';
+            } else if (isRight) {
+              btnStyle = 'border-emerald-400 bg-emerald-50/50 text-emerald-900';
+            }
+          }
+
+          optionsHtml += `
+            <button onclick="selectQuizAnswer('${q.id}', ${oIdx})" class="w-full p-3.5 sm:p-4 rounded-2xl border-2 ${btnStyle} text-left text-xs sm:text-sm font-bold transition flex items-center justify-between gap-3">
+              <span>${String.fromCharCode(65 + oIdx)}. ${optText}</span>
+              ${chosen !== undefined && isRight ? '<span class="text-emerald-600 font-extrabold">✓</span>' : ''}
+              ${chosen !== undefined && isSelected && !isRight ? '<span class="text-rose-600 font-extrabold">✕</span>' : ''}
+            </button>
+          `;
+        });
+
+        let feedbackHtml = '';
+        if (chosen !== undefined) {
+          const ok = chosen === q.correctIndex;
+          feedbackHtml = `
+            <div class="p-3.5 rounded-2xl text-xs sm:text-sm font-bold ${ok ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-950'}">
+              ${ok ? '🌟 Jawaban Benar! ' : '💡 Penjelasan: '}${q.explanation}
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display font-bold text-sm text-purple-700">Soal ${qIdx + 1} dari ${quizQuestions.length}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-[11px] font-extrabold">${q.tag}</span>
+          </div>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800">${q.question}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+          ${feedbackHtml}
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateQuizScoreUI();
+    }
+
+    function selectQuizAnswer(qId, optIdx) {
+      appState.quiz.answers[qId] = optIdx;
+      const q = quizQuestions.find(item => item.id === qId);
+      if (q && q.correctIndex === optIdx) {
+        showToast('Jawabanmu benar!', '🌟', 'success');
+        mascotSay('Yeay! Jawabanmu tepat sekali! Teruskan semangat belajarmu!', '🎉 Tepat Sekali!');
+      } else if (q) {
+        mascotSay('Hampir tepat! Yuk baca kotak penjelasan di bawah soal supaya makin paham konsepnya.', '💡 Tetap Semangat!');
+      }
+      renderQuiz();
+      updateReportPreview();
+    }
+
+    function resetQuiz() {
+      appState.quiz.answers = {};
+      renderQuiz();
+      updateReportPreview();
+      showToast('Quiz direset. Silakan kerjakan kembali!', '🔄', 'info');
+    }
+
+    function getQuizScoreStats() {
+      let correctCount = 0;
+      const answeredCount = Object.keys(appState.quiz.answers).length;
+      quizQuestions.forEach(q => {
+        if (appState.quiz.answers[q.id] === q.correctIndex) {
+          correctCount++;
+        }
+      });
+      const score100 = Math.round((correctCount / quizQuestions.length) * 100);
+      return { correctCount, total: quizQuestions.length, answeredCount, score100 };
+    }
+
+    function updateQuizScoreUI() {
+      const stats = getQuizScoreStats();
+      document.getElementById('liveQuizScore').textContent = `${stats.correctCount} / ${stats.total}`;
+
+      const titleEl = document.getElementById('quizFinalSummaryTitle');
+      const descEl = document.getElementById('quizFinalSummaryDesc');
+
+      if (stats.answeredCount === 0) {
+        titleEl.textContent = 'Yuk selesaikan semua soal di atas!';
+        descEl.textContent = 'Klik salah satu pilihan jawaban pada tiap soal untuk melihat umpan balik langsung.';
+      } else if (stats.answeredCount < stats.total) {
+        titleEl.textContent = `Terjawab ${stats.answeredCount} dari ${stats.total} Soal (Benar: ${stats.correctCount})`;
+        descEl.textContent = 'Lanjutkan menjawab soal yang tersisa agar nilaimu maksimal!';
+      } else {
+        titleEl.textContent = `Nilai Akhir Kamu: ${stats.score100} (${stats.correctCount}/${stats.total} Benar)`;
+        descEl.textContent = stats.score100 >= 75
+          ? 'Luar biasa! Pemahamanmu tentang sistem peredaran darah sangat mantap.'
+          : 'Bagus! Kamu bisa meninjau kembali materi atau simulasi 3D lalu mencetak hasilnya.';
+      }
+    }
+
+    // =========================================================
+    // IDENTITAS SISWA & PRINTABLE REPORT
+    // =========================================================
+    function updateReportPreview() {
+      const nama = document.getElementById('inputNama')?.value.trim() || appState.student.nama || '';
+      const kelas = document.getElementById('inputKelas')?.value.trim() || '';
+      const absen = document.getElementById('inputAbsen')?.value.trim() || '';
+      const sekolah = document.getElementById('inputSekolah')?.value.trim() || '';
+      const kerjasama = document.getElementById('inputKerjasama')?.value.trim() || '';
+
+      appState.student = { nama, kelas, absen, sekolah, kerjasama };
+      updateHeaderStudentBadge();
+
+      document.getElementById('outNama').textContent = nama || 'Belum Diisi';
+      document.getElementById('outKelasAbsen').textContent = (kelas || absen)
+        ? `Kelas ${kelas || '-'} • Absen ${absen || '-'}`
+        : '-';
+      document.getElementById('outSekolah').textContent = sekolah || '-';
+      document.getElementById('outKerjasama').textContent = kerjasama || 'Belum ada catatan kerja sama yang dituliskan.';
+      document.getElementById('outSignatureName').textContent = nama ? `( ${nama} )` : '( ______________________ )';
+
+      // Case essay status & answers in report
+      const c1Text = appState.cases[1].text.trim();
+      const c2Text = appState.cases[2].text.trim();
+      const caseWrittenCount = (c1Text ? 1 : 0) + (c2Text ? 1 : 0);
+
+      document.getElementById('outCaseStatus').textContent = `${caseWrittenCount} / 2 Diuraikan`;
+      document.getElementById('outCase1Essay').textContent = c1Text || 'Belum ada uraian jawaban untuk Kasus 1.';
+      document.getElementById('outCase2Essay').textContent = c2Text || 'Belum ada uraian jawaban untuk Kasus 2.';
+
+      const qStats = getQuizScoreStats();
+      document.getElementById('outQuizAnswered').textContent = `${qStats.answeredCount} / ${qStats.total} Soal`;
+      document.getElementById('reportScoreValue').textContent = `${qStats.score100} / 100`;
+
+      const now = new Date();
+      document.getElementById('reportDate').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    }
+
+    function saveIdentityToast() {
+      updateReportPreview();
+      if (!appState.student.nama) {
+        showToast('Silakan isi Nama Lengkap Siswa terlebih dahulu ya!', '✏️', 'warning');
+        return;
+      }
+      showToast('Identitas dan catatan siswa berhasil diperbarui!', '💾', 'success');
+    }
+
+    function printReport() {
+      updateReportPreview();
+      if (!appState.student.nama) {
+        showToast('Sebaiknya isi Nama Siswa dulu sebelum mencetak agar tercantum di lembar hasil.', '🖨️', 'warning');
+      }
+      window.print();
+    }
+
+    function downloadReportPDF() {
+      updateReportPreview();
+      const element = document.getElementById('printableReport');
+      if (!element) return;
+
+      const safeNama = (appState.student.nama || 'Siswa')
+        .replace(/[^a-zA-Z0-9\s_-]/g, '')
+        .trim()
+        .replace(/\s+/g, '_');
+      const safeKelas = (appState.student.kelas || '')
+        .replace(/[^a-zA-Z0-9_-]/g, '')
+        .trim();
+      const fileName = safeKelas
+        ? `Hasil_SIPEDA_${safeNama}_${safeKelas}.pdf`
+        : `Hasil_SIPEDA_${safeNama}.pdf`;
+
+      if (typeof html2pdf === 'undefined') {
+        showToast('Pilih "Simpan sebagai PDF / Save as PDF" pada jendela cetak ya!', '📄', 'info');
+        window.print();
+        return;
+      }
+
+      const btn = document.getElementById('btnDownloadPdf');
+      const originalHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳</span><span>Membuat PDF...</span>';
+      }
+
+      showToast('Sedang menyiapkan file PDF hasil belajarmu...', '📄', 'info');
+
+      const opt = {
+        margin: [10, 10, 10, 10],
+        filename: fileName,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, logging: false },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf()
+        .set(opt)
+        .from(element)
+        .save()
+        .then(() => {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+          }
+          showToast(`PDF "${fileName}" berhasil diunduh! Sekarang klik "Kirim ke Google Drive" untuk mengunggahnya.`, '✅', 'success');
+        })
+        .catch(() => {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+          }
+          showToast('Gunakan opsi "Simpan sebagai PDF" pada jendela cetak.', '🖨️', 'warning');
+          window.print();
+        });
+    }
+
+
+    // =========================================================
+    // ANIMATED MASCOT TUTOR & CHEERLEADER ("KOKO")
+    // =========================================================
+    const mascotGuidesByPage = {
+      cover: {
+        mood: '🌟 Selamat Datang',
+        actionLabel: 'Mulai Belajar 🚀',
+        actionPage: 'petunjuk',
+        tips: [
+          'Halo! Aku Koko, tutor jantung ceriamu. Ketik namamu di kotak sapaan lalu klik "Mulai Belajar" ya!',
+          'Di SIPEDA kamu bisa melihat simulasi jantung 3D berdenyut, menganalisis kasus nyata, dan mencetak sertifikat hasil belajarmu!',
+          'Semangat belajar hari ini! Jantung kita berdetak sekitar 75 kali per menit untuk menjaga tubuh tetap bugar.'
+        ]
+      },
+      petunjuk: {
+        mood: '🧭 Panduan',
+        actionLabel: 'Ke Tujuan 🎯',
+        actionPage: 'tujuan',
+        tips: [
+          'Baca langkah 1 sampai 6 dengan teliti agar kamu tahu urutan kegiatan dari awal hingga mencetak laporan PDF!',
+          'Kamu bisa berpindah halaman kapan saja lewat tombol navigasi di atas atau tombol di gelembung bicaraku ini.'
+        ]
+      },
+      tujuan: {
+        mood: '🎯 Target Belajar',
+        actionLabel: 'Baca Materi 📚',
+        actionPage: 'materi',
+        tips: [
+          'Ada 3 target hebat hari ini: menganalisis mekanisme (C4), mengomunikasikan alur (P3), dan bekerja sama (A3)!',
+          'Ajak teman kelompokmu berdiskusi aktif supaya sikap kerja sama (A3) kalian makin kompak!'
+        ]
+      },
+      materi: {
+        mood: '📚 Tutor Materi',
+        actionLabel: 'Coba Simulasi 3D 🫀',
+        actionPage: 'simulasi',
+        tips: [
+          'Klik tombol "Putar Otomatis" pada layar hitam di atas untuk melihat animasi 4 adegan cara kerja jantung dan darah!',
+          'Ingat tips Koko: Serambi itu MENERIMA darah masuk, sedangkan Bilik itu MEMOMPA darah keluar jantung!',
+          'Peredaran darah kecil melewati paru-paru, sedangkan peredaran darah besar mengalir ke seluruh tubuh.'
+        ]
+      },
+      simulasi: {
+        mood: '🔬 Lab 3D',
+        actionLabel: 'Ke Studi Kasus 🩺',
+        actionPage: 'kasus',
+        tips: [
+          'Coba klik langsung gambar Jantung 3D di tengah layar untuk memicu denyut manual, atau tekan tombol "Denyutkan"!',
+          'Bandingkan tombol "Peredaran Darah Sehat" dengan "Kurang Sehat (Plak/Anemia)" untuk melihat plak lemak kuning menyempitkan pembuluh!',
+          'Gunakan tombol "Peredaran Kecil" dan "Peredaran Besar" di bawah layar simulasi untuk mengamati masing-masing jalur.'
+        ]
+      },
+      kasus: {
+        mood: '🩺 Detektif Kasus',
+        actionLabel: 'Lanjut Quiz 🧩',
+        actionPage: 'quiz',
+        tips: [
+          'Diskusikan Kasus 1 (Anemia Siti) dan Kasus 2 (Plak Lemak Pak Budi) bersama kelompokmu, lalu tulis uraianmu dengan kalimat lengkap!',
+          'Jangan lupa klik "Simpan Uraian Kasus" agar jawabanmu otomatis masuk ke lembar laporan PDF!',
+          'Butuh bantuan mengecek poin jawaban? Klik tombol "Lihat Panduan Poin Penting" di bawah kotak jawaban.'
+        ]
+      },
+      quiz: {
+        mood: '🧩 Tantangan',
+        actionLabel: 'Isi Identitas 📝',
+        actionPage: 'laporan',
+        tips: [
+          'Baca setiap soal dengan cermat! Ingat kembali hasil pengamatanmu di Simulasi 3D dan Studi Kasus tadi.',
+          'Kamu hebat! Setiap soal yang dijawab akan langsung menampilkan penjelasan supaya pemahamanmu makin kuat.'
+        ]
+      },
+      laporan: {
+        mood: '🏆 Siap Cetak',
+        actionLabel: 'Lihat Pengembang 👨‍💻',
+        actionPage: 'pengembang',
+        tips: [
+          'Isi Nama Lengkap, Kelas, No. Absen, dan Catatan Kerja Sama (A3) supaya muncul rapi di lembar hasil.',
+          'Langkah terakhir: klik "1️⃣ Unduh File PDF" lalu klik "2️⃣ Buka Folder Drive" untuk mengunggah hasil belajarmu!'
+        ]
+      },
+      pengembang: {
+        mood: '👨‍💻 Profil Tim',
+        actionLabel: 'Kembali ke Cover 🏠',
+        actionPage: 'cover',
+        tips: [
+          'Terima kasih sudah belajar bersama tim pengembang SIPEDA! Jaga kesehatan jantungmu dengan makan bergizi dan rajin berolahraga!'
+        ]
+      }
+    };
+
+    let currentMascotTipIdx = 0;
+    let mascotBubbleOpen = true;
+
+    function updateMascotForPage(pageId) {
+      currentMascotTipIdx = 0;
+      const guide = mascotGuidesByPage[pageId] || mascotGuidesByPage.cover;
+      const studentName = appState.student.nama ? `${appState.student.nama}, ` : '';
+      const rawTip = guide.tips[0];
+      const personalizedTip = studentName && pageId !== 'cover'
+        ? `Hai ${studentName}${rawTip.charAt(0).toLowerCase() + rawTip.slice(1)}`
+        : rawTip;
+
+      const msgEl = document.getElementById('mascotMessage');
+      const moodEl = document.getElementById('mascotMoodBadge');
+      const actionBtn = document.getElementById('mascotActionBtn');
+
+      if (msgEl) msgEl.textContent = personalizedTip;
+      if (moodEl) moodEl.textContent = guide.mood;
+      if (actionBtn) {
+        actionBtn.textContent = guide.actionLabel;
+        actionBtn.dataset.targetPage = guide.actionPage;
+      }
+      cheerMascot();
+    }
+
+    function nextMascotTip() {
+      const guide = mascotGuidesByPage[appState.currentPage] || mascotGuidesByPage.cover;
+      currentMascotTipIdx = (currentMascotTipIdx + 1) % guide.tips.length;
+      const msgEl = document.getElementById('mascotMessage');
+      if (msgEl) msgEl.textContent = guide.tips[currentMascotTipIdx];
+      cheerMascot();
+    }
+
+    function mascotSay(customMessage, moodText = '🌟 Semangat!') {
+      const msgEl = document.getElementById('mascotMessage');
+      const moodEl = document.getElementById('mascotMoodBadge');
+      if (msgEl) msgEl.textContent = customMessage;
+      if (moodEl) moodEl.textContent = moodText;
+      if (!mascotBubbleOpen) toggleMascotBubble(true);
+      cheerMascot();
+    }
+
+    function cheerMascot() {
+      const avatar = document.getElementById('mascotAvatarWrap');
+      if (!avatar) return;
+      avatar.classList.remove('mascot-cheer');
+      void avatar.offsetWidth;
+      avatar.classList.add('mascot-cheer');
+    }
+
+    function toggleMascotBubble(forceOpen) {
+      const bubble = document.getElementById('mascotBubble');
+      const pill = document.getElementById('mascotCollapsedPill');
+      if (!bubble) return;
+      mascotBubbleOpen = (typeof forceOpen === 'boolean') ? forceOpen : !mascotBubbleOpen;
+      if (mascotBubbleOpen) {
+        bubble.classList.remove('hidden');
+        if (pill) pill.classList.add('hidden');
+      } else {
+        bubble.classList.add('hidden');
+        if (pill) pill.classList.remove('hidden');
+      }
+    }
+
+    function triggerMascotQuickAction() {
+      const actionBtn = document.getElementById('mascotActionBtn');
+      const target = actionBtn?.dataset.targetPage || 'petunjuk';
+      navigateTo(target);
+    }
+
+    function speakMascotGuide() {
+      const msg = document.getElementById('mascotMessage')?.textContent || '';
+      if (!msg) return;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(msg);
+        utter.lang = 'id-ID';
+        utter.rate = 1.02;
+        utter.pitch = 1.15;
+        window.speechSynthesis.speak(utter);
+        cheerMascot();
+      } else {
+        showToast('Browser ini belum mendukung suara otomatis, yuk baca panduan Koko!', '💬', 'info');
+      }
+    }
+
+    // =========================================================
+    // MUSIK LATAR BELAJAR (SOFT AMBIENT WEB AUDIO API)
+    // =========================================================
+    // Bekerja offline 100% tanpa file MP3 eksternal, nada lembut untuk fokus belajar SD
+    const bgmState = {
+      isPlaying: false,
+      ctx: null,
+      masterGain: null,
+      intervalId: null,
+      step: 0
+    };
+
+    // Progresi akor ceria & menenangkan (C Major - F Major - G Major - A Minor)
+    const studyChords = [
+      [261.63, 329.63, 392.00, 523.25], // Cmaj
+      [349.23, 440.00, 523.25, 659.25], // Fmaj
+      [392.00, 493.88, 587.33, 783.99], // Gmaj
+      [220.00, 261.63, 329.63, 440.00]  // Am
+    ];
+
+    function initBgmAudio() {
+      if (!bgmState.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+          showToast('Browser tidak mendukung audio otomatis.', '🔇', 'warning');
+          return false;
+        }
+        bgmState.ctx = new AudioCtx();
+        bgmState.masterGain = bgmState.ctx.createGain();
+        bgmState.masterGain.gain.setValueAtTime(0.14, bgmState.ctx.currentTime); // Volume lembut
+        bgmState.masterGain.connect(bgmState.ctx.destination);
+      }
+      if (bgmState.ctx.state === 'suspended') {
+        bgmState.ctx.resume();
+      }
+      return true;
+    }
+
+    function playSoftNote(freq, startTime, duration, vol = 0.08) {
+      const ctx = bgmState.ctx;
+      if (!ctx || !bgmState.masterGain) return;
+
+      const osc = ctx.createOscillator();
+      const noteGain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      // Envelope lembut (fade-in dan fade-out seperti kotak musik / marimba halus)
+      noteGain.gain.setValueAtTime(0.0001, startTime);
+      noteGain.gain.exponentialRampToValueAtTime(vol, startTime + 0.12);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(noteGain);
+      noteGain.connect(bgmState.masterGain);
+
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.05);
+    }
+
+    function scheduleBgmBar() {
+      if (!bgmState.isPlaying || !bgmState.ctx) return;
+      const now = bgmState.ctx.currentTime;
+      const chord = studyChords[bgmState.step % studyChords.length];
+
+      // Nada bas / akor lembut
+      playSoftNote(chord[0] * 0.5, now, 2.2, 0.09);
+
+      // Arpeggio halus seperti alunan musik pengiring belajar
+      chord.forEach((freq, i) => {
+        playSoftNote(freq, now + i * 0.55, 1.35, 0.055);
+      });
+
+      bgmState.step++;
+    }
+
+    function toggleBgm() {
+      if (bgmState.isPlaying) {
+        stopBgm();
+      } else {
+        startBgm();
+      }
+    }
+
+    function startBgm() {
+      if (!initBgmAudio()) return;
+      bgmState.isPlaying = true;
+      updateBgmUI();
+      scheduleBgmBar();
+      clearInterval(bgmState.intervalId);
+      bgmState.intervalId = setInterval(scheduleBgmBar, 2200);
+      showToast('Musik latar belajar dinyalakan! Selamat belajar dengan fokus.', '🎵', 'success');
+    }
+
+    function stopBgm() {
+      bgmState.isPlaying = false;
+      clearInterval(bgmState.intervalId);
+      updateBgmUI();
+      showToast('Musik latar dimatikan.', '🔇', 'info');
+    }
+
+    function updateBgmUI() {
+      const btn = document.getElementById('bgmToggleBtn');
+      const icon = document.getElementById('bgmIcon');
+      const label = document.getElementById('bgmLabel');
+      if (!btn || !icon || !label) return;
+
+      if (bgmState.isPlaying) {
+        btn.className = 'btn-chunky flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-emerald-900 text-xs font-bold transition';
+        icon.textContent = '🎵';
+        label.textContent = 'Musik: Nyala';
+      } else {
+        btn.className = 'btn-chunky flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 text-xs font-bold transition';
+        icon.textContent = '🔇';
+        label.textContent = 'Musik: Mati';
+      }
+    }
+
+    // Window Lifecycle Initialization
+    window.addEventListener('resize', () => {
+      resizeSim3dCanvas();
+      resizeExplainerCanvas();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo('cover');
+      setExplainerScene(0);
+      renderQuiz();
+      updateReportPreview();
+      resizeSim3dCanvas();
+      resizeExplainerCanvas();
+      requestAnimationFrame(drawSimulation3D);
+    });
+  </script>
+</body>
+</html>
